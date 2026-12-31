@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>🚀 GROWWITHROCKET — Instagram SMM Panel</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,354 +23,1843 @@
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
-            obsidian: '#0B0A14',
-            surface: '#161329',
-            surface2: '#1E1A35',
-            surface3: '#262142',
-            violetBrand: '#6355F5',
-            indigoBrand: '#8B5CF6',
-            emeraldBrand: '#10B981',
-            waGreen: '#25D366',
+            bg: '#0b0c15',
+            surface: '#151324',
+            surface2: '#1c1831',
+            inputBg: '#0e0d19',
+            borderP: '#2b2545',
+            violet1: '#6d5dfc',
+            violet2: '#8b5cf6',
+            emeraldCard: '#0c2f24',
+            emeraldAccent: '#10b981',
+            wa: '#25D366',
           },
           boxShadow: {
-            glow: '0 0 24px rgba(124, 92, 246, 0.45)',
-            glowSoft: '0 8px 30px rgba(99, 85, 245, 0.22)',
-            emeraldGlow: '0 0 24px rgba(16, 185, 129, 0.22)',
+            glow: '0 0 24px rgba(109, 93, 252, 0.45)',
+            soft: '0 10px 30px rgba(0, 0, 0, 0.35)',
           }
         }
       }
     };
   </script>
 
-  <!-- Custom Mobile-First Dark Purple SMM Styles -->
+  <!-- QRCode.js for client-side dynamic UPI QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
   <style>
-    :root {
-      color-scheme: dark;
-    }
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
+    :root { color-scheme: dark; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #0B0A14;
-      color: #F8FAFC;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0; padding: 0;
+      background-color: #0b0c15;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
-
-    /* Ambient purple glow backdrop */
     .ambient-bg {
       background:
-        radial-gradient(circle at 12% 8%, rgba(99, 85, 245, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
-        #0B0A14;
+        radial-gradient(circle at 10% 6%, rgba(109, 93, 252, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(139, 92, 246, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 42%),
+        #0b0c15;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0B0A14; }
-    ::-webkit-scrollbar-thumb { background: #2D2650; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #6355F5; }
-
-    /* Hide scrollbar utility */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Animations */
-    @keyframes fadeSlideUp {
+    .btn-primary {
+      background: linear-gradient(135deg, #6d5dfc 0%, #8b5cf6 100%);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-primary:hover { box-shadow: 0 8px 24px rgba(109, 93, 252, 0.45); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .card {
+      background: #151324;
+      border: 1px solid #2b2545;
+    }
+    .field {
+      background: #0e0d19;
+      border: 1px solid #2b2545;
+      color: #f8fafc;
+      min-height: 44px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+    .field::placeholder { color: #64748b; }
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
+    .fade-up { animation: fadeUp 0.24s ease-out forwards; }
     @keyframes waPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
       50% { box-shadow: 0 0 0 11px rgba(37, 211, 102, 0); }
     }
-    .wa-pulse { animation: waPulse 2.4s infinite; }
-
-    @keyframes rocketFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-2px) rotate(4deg); }
-    }
-    .rocket-float { display: inline-block; animation: rocketFloat 2.8s ease-in-out infinite; }
-
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 26s linear infinite;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-
-    .btn-gradient {
-      background: linear-gradient(135deg, #6355F5 0%, #8B5CF6 100%);
-      transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-    }
-    .btn-gradient:hover {
-      box-shadow: 0 8px 24px rgba(124, 92, 246, 0.45);
-    }
-    .btn-gradient:active {
-      transform: scale(0.98);
-    }
-    .btn-gradient:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .card-glass {
-      background: rgba(22, 19, 41, 0.94);
-      border: 1px solid rgba(139, 92, 246, 0.16);
-      backdrop-filter: blur(12px);
-    }
-
-    .input-dark {
-      background: #100D20;
-      border: 1px solid rgba(139, 92, 246, 0.22);
-      color: #F8FAFC;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .input-dark:focus {
-      outline: none;
-      border-color: #8B5CF6;
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
-    }
-    .input-dark::placeholder {
-      color: #64748B;
-    }
-
-    /* Safe-area spacing for phones */
+    .wa-pulse { animation: waPulse 2.3s infinite; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .qr-box img, .qr-box canvas { margin: 0 auto; border-radius: 8px; }
   </style>
 </head>
-<body class="ambient-bg text-slate-100 antialiased selection:bg-violetBrand selection:text-white">
+<body class="ambient-bg text-slate-100 antialiased selection:bg-violet1 selection:text-white">
 
-  <!-- ==================== GLOBAL LOADING OVERLAY ==================== -->
-  <div id="app-loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0A14]">
-    <div class="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violetBrand to-indigoBrand shadow-glow">
-      <span class="text-3xl rocket-float">🚀</span>
-    </div>
+  <!-- TOAST STACK -->
+  <div id="toast-root" class="pointer-events-none fixed left-1/2 top-4 z-[120] flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+
+  <!-- BOOT LOADER -->
+  <div id="boot-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg">
+    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet1 to-violet2 text-3xl shadow-glow">🚀</div>
     <h1 class="mt-4 font-display text-xl font-extrabold tracking-wide text-white">GROWWITHROCKET</h1>
-    <p class="mt-1 text-xs font-medium text-slate-400">Connecting to live panel...</p>
-    <div class="mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-surface2">
-      <div class="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-violetBrand to-indigoBrand"></div>
+    <p class="mt-1 text-xs text-slate-400">Starting live SMM panel...</p>
+    <div class="mt-4 h-1.5 w-36 overflow-hidden rounded-full bg-surface2">
+      <div class="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-violet1 to-violet2"></div>
     </div>
   </div>
 
-  <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toast-container" class="pointer-events-none fixed left-1/2 top-4 z-[120] flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+  <!-- AUTH SCREEN (EMAIL OR 10-DIGIT PHONE) -->
+  <div id="auth-screen" class="hidden min-h-screen w-full items-center justify-center px-4 py-8">
+    <div class="card w-full max-w-[420px] rounded-3xl p-5 shadow-soft fade-up">
+      <div class="mb-5 text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet1 to-violet2 text-3xl shadow-glow">🚀</div>
+        <h1 class="mt-3 font-display text-xl font-extrabold text-white">GROWWITHROCKET</h1>
+        <p class="mt-1 text-xs text-slate-400">Fast Instagram Views, Likes, Reposts & Followers</p>
+      </div>
 
-  <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="app-root" class="mx-auto hidden min-h-screen w-full max-w-[480px] flex-col relative transition-all duration-200">
+      <!-- Firebase Setup Warning Helper (shown only if auth/firestore returns setup error) -->
+      <div id="auth-setup-alert" class="hidden mb-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+        <p class="font-bold text-amber-300">⚠️ Firebase Setup Needed</p>
+        <p id="auth-setup-alert-text" class="mt-1 text-[11px] leading-relaxed text-amber-100/85"></p>
+      </div>
 
-    <!-- ===== TOP STICKY HEADER (USER MODE) ===== -->
-    <header id="user-header" class="sticky top-0 z-40 flex items-center justify-between border-b border-violet-500/15 bg-[#0B0A14]/92 px-3.5 py-2.5 backdrop-blur-xl">
-      <div class="flex items-center gap-2.5">
-        <button onclick="openDrawer()" aria-label="Menu" class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-slate-200 transition hover:bg-surface3 hover:text-white active:scale-95">
+      <!-- Login / Register Toggle -->
+      <div class="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-inputBg p-1 border border-borderP">
+        <button id="auth-tab-login" onclick="setAuthMode('login')" class="min-h-[42px] rounded-xl bg-violet1 text-xs font-bold text-white transition">Log In</button>
+        <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="min-h-[42px] rounded-xl text-xs font-semibold text-slate-400 transition">Create Account</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <div id="signup-fields" class="hidden space-y-3">
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-slate-300">Full Name</label>
+            <input id="auth-name" type="text" placeholder="Enter your name" class="field w-full rounded-xl px-3.5 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-slate-300">10-Digit WhatsApp / Phone Number</label>
+            <input id="auth-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="e.g. 9876543210" class="field w-full rounded-xl px-3.5 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-slate-300">Email (Optional)</label>
+            <input id="auth-signup-email" type="email" placeholder="you@example.com" class="field w-full rounded-xl px-3.5 text-sm" />
+          </div>
+        </div>
+
+        <div id="login-identifier-wrap">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-300">Email OR 10-Digit Phone Number</label>
+          <input id="auth-identifier" type="text" placeholder="9876543210 or you@example.com" class="field w-full rounded-xl px-3.5 text-sm" />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-[11px] font-semibold text-slate-300">Password</label>
+          <input id="auth-password" type="password" placeholder="Min 6 characters" class="field w-full rounded-xl px-3.5 text-sm" />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="btn-primary mt-1 flex min-h-[48px] w-full items-center justify-center rounded-2xl text-sm font-extrabold text-white shadow-glow">
+          Log In →
+        </button>
+      </form>
+
+      <div class="mt-4 flex items-center justify-between border-t border-borderP pt-3 text-[11px]">
+        <button onclick="openWaSheet()" class="font-semibold text-wa hover:underline">💬 WhatsApp Support</button>
+        <button onclick="openAdminPinFromAuth()" class="font-semibold text-violet-300 hover:underline">🛡️ Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL (MAX-WIDTH 480PX MOBILE-FIRST) -->
+  <div id="app-shell" class="mx-auto hidden min-h-screen w-full max-w-[480px] flex-col relative">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-40 flex items-center justify-between border-b border-borderP bg-bg/95 px-3.5 py-2.5 backdrop-blur-xl">
+      <div class="flex items-center gap-2">
+        <button onclick="openDrawer()" aria-label="Open menu" class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-slate-200 border border-borderP active:scale-95">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12"/></svg>
         </button>
-        <button onclick="switchUserTab('home')" class="flex items-center gap-1.5 text-left">
-          <span class="text-lg rocket-float">🚀</span>
-          <span id="header-brand-name" class="font-display text-[15px] font-extrabold tracking-tight text-white">GROWWITHROCKET</span>
+        <button onclick="switchPage('home')" class="flex items-center gap-1.5 text-left">
+          <span class="text-lg">🚀</span>
+          <span id="hdr-brand" class="font-display text-[14px] font-extrabold tracking-tight text-white">GROWWITHROCKET</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Notification Bell -->
-        <div class="relative">
-          <button onclick="toggleNotifications()" aria-label="Notifications" class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-slate-200 transition hover:bg-surface3 active:scale-95">
-            <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-            <span id="notif-dot" class="hidden absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-surface2 bg-rose-500"></span>
-          </button>
+        <button onclick="openNotifSheet()" aria-label="Notifications" class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-slate-200 border border-borderP active:scale-95">
+          <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span id="hdr-notif-badge" class="hidden absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-extrabold text-white">0</span>
+        </button>
 
-          <!-- Notification Dropdown -->
-          <div id="notif-dropdown" class="hidden absolute right-0 top-11 z-50 w-72 overflow-hidden rounded-2xl border border-violet-500/25 bg-surface shadow-2xl">
-            <div class="flex items-center justify-between border-b border-violet-500/15 px-3.5 py-2.5">
-              <span class="text-xs font-bold text-white">Announcements</span>
-              <button onclick="markNotificationsRead()" class="text-[11px] font-semibold text-violet-400 hover:text-violet-300">Mark read</button>
-            </div>
-            <div id="notif-list" class="max-h-64 overflow-y-auto divide-y divide-violet-500/10 p-1"></div>
-          </div>
-        </div>
-
-        <!-- Token Balance Pill -->
-        <button onclick="switchUserTab('tokens')" class="flex items-center gap-1.5 rounded-full border border-violet-500/35 bg-surface2 px-3 py-1.5 text-xs font-bold text-white transition hover:border-violet-400 hover:bg-surface3 active:scale-95">
-          <span class="text-sm">🪙</span>
-          <span id="header-token-balance">0</span>
+        <button onclick="switchPage('tokens')" class="flex min-h-[40px] items-center gap-1.5 rounded-full border border-violet-500/40 bg-surface px-3 text-xs font-extrabold text-white active:scale-95">
+          <span>🪙</span>
+          <span id="hdr-tokens">0</span>
         </button>
       </div>
     </header>
 
-    <!-- ===== LIVE ANNOUNCEMENT STRIP ===== -->
-    <div id="announcement-bar" class="hidden overflow-hidden border-b border-violet-500/15 bg-gradient-to-r from-[#1A1536] via-[#211A45] to-[#1A1536] py-1.5 text-[11px] font-semibold text-violet-200">
-      <div id="announcement-marquee" class="marquee-track whitespace-nowrap"></div>
+    <!-- SETUP ERROR BANNER (GLOBAL) -->
+    <div id="global-setup-banner" class="hidden mx-3.5 mt-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-bold text-amber-300">⚠️ Firebase Setup Notice</p>
+          <p id="global-setup-text" class="mt-0.5 text-[11px] leading-relaxed"></p>
+        </div>
+        <button onclick="document.getElementById('global-setup-banner').classList.add('hidden')" class="rounded-lg bg-amber-500/20 px-2 py-1 text-[10px] font-bold">✕</button>
+      </div>
     </div>
 
-    <!-- ===== MAIN USER VIEWS CONTAINER ===== -->
-    <main id="user-views" class="flex-1 px-3.5 pb-28 pt-3.5">
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-3.5 pb-28 pt-3.5">
 
-      <!-- ==================== VIEW: HOME (DASHBOARD + NEW ORDER) ==================== -->
-      <section id="view-home" class="animate-fade-up space-y-3.5">
-
-        <!-- Guest Preview Banner -->
-        <div id="guest-banner" class="hidden rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-100">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="font-bold text-amber-300">👀 Browsing in Preview Mode</p>
-              <p class="mt-0.5 text-[11px] text-amber-100/80">Sign in or create an account to buy tokens & place orders.</p>
-            </div>
-            <button onclick="openAuthModal('login')" class="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-[11px] font-bold text-obsidian active:scale-95">Sign In</button>
-          </div>
+      <!-- ==================== PAGE: HOME (DASHBOARD + NEW ORDER) ==================== -->
+      <section id="page-home" class="space-y-3.5 fade-up">
+        <!-- Dismissible Announcement -->
+        <div id="announcement-banner" class="flex items-start justify-between gap-2 rounded-2xl border border-violet-500/30 bg-violet1/10 px-3.5 py-2.5 text-xs text-violet-100">
+          <p id="announcement-text" class="leading-relaxed">Welcome to GROWWITHROCKET 🚀</p>
+          <button onclick="document.getElementById('announcement-banner').classList.add('hidden')" class="shrink-0 text-violet-300">✕</button>
         </div>
 
-        <!-- Hero Welcome + Token Wallet Card -->
-        <div class="relative overflow-hidden rounded-3xl border border-violet-500/25 bg-gradient-to-br from-[#231C4A] via-[#181430] to-[#110E22] p-4 shadow-glowSoft">
-          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-violetBrand/25 blur-2xl"></div>
+        <!-- Token Wallet Card -->
+        <div class="relative overflow-hidden rounded-3xl border border-violet-500/30 bg-gradient-to-br from-[#231b4e] via-[#17132c] to-[#110e20] p-4 shadow-soft">
+          <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet1/25 blur-2xl"></div>
           <div class="relative flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/90">Welcome back,</p>
-              <h2 id="dash-user-name" class="mt-0.5 font-display text-lg font-extrabold text-white">Guest Explorer</h2>
-              <p class="mt-0.5 text-[11px] text-slate-400">1 Token = ₹<span id="dash-token-rate">1</span> • Instant UPI Top-Up</p>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium text-violet-300">Welcome back,</p>
+              <h2 id="dash-name" class="truncate font-display text-lg font-extrabold text-white">Rocket User</h2>
+              <p id="dash-rate-label" class="mt-0.5 text-[11px] text-slate-400">1 Token = ₹1</p>
             </div>
-            <button onclick="switchUserTab('tokens')" class="btn-gradient flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-white shadow-glow">
-              <span class="text-sm">+</span> Buy Tokens
+            <button onclick="switchPage('tokens')" class="btn-primary flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl px-3.5 text-xs font-extrabold text-white shadow-glow">
+              + Buy Tokens
             </button>
           </div>
 
           <div class="relative mt-4 grid grid-cols-3 gap-2">
-            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
-              <p class="text-[10px] font-medium text-slate-400">Available</p>
-              <p class="mt-1 font-display text-base font-extrabold text-emerald-400">🪙 <span id="dash-balance">0</span></p>
+            <div class="rounded-2xl border border-borderP bg-inputBg/70 p-2.5">
+              <p class="text-[10px] text-slate-400">Balance</p>
+              <p class="mt-0.5 font-display text-base font-extrabold text-emeraldAccent">🪙 <span id="dash-tokens">0</span></p>
             </div>
-            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
-              <p class="text-[10px] font-medium text-slate-400">Total Spent</p>
-              <p class="mt-1 font-display text-base font-extrabold text-white">₹<span id="dash-spent">0</span></p>
+            <div class="rounded-2xl border border-borderP bg-inputBg/70 p-2.5">
+              <p class="text-[10px] text-slate-400">Total Spent</p>
+              <p class="mt-0.5 font-display text-base font-extrabold text-white">₹<span id="dash-spent">0</span></p>
             </div>
-            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
-              <p class="text-[10px] font-medium text-slate-400">Orders</p>
-              <p class="mt-1 font-display text-base font-extrabold text-violet-300" id="dash-orders-count">0</p>
+            <div class="rounded-2xl border border-borderP bg-inputBg/70 p-2.5">
+              <p class="text-[10px] text-slate-400">Total Orders</p>
+              <p id="dash-orders" class="mt-0.5 font-display text-base font-extrabold text-violet-300">0</p>
             </div>
           </div>
         </div>
 
-        <!-- Order Confirmation Card (Shown after placing order) -->
-        <div id="order-confirmation-card" class="hidden animate-fade-up rounded-3xl border-2 border-emeraldBrand/60 bg-gradient-to-br from-[#0B2A22] to-[#0E1E22] p-4 shadow-emeraldGlow">
+        <!-- Quick Category Tiles -->
+        <div class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
+          <button onclick="jumpCategory('views')" class="card flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold text-white active:scale-95">👁️ Views</button>
+          <button onclick="jumpCategory('likes')" class="card flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold text-white active:scale-95">❤️ Likes</button>
+          <button onclick="jumpCategory('reposts')" class="card flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold text-white active:scale-95">🔁 Reposts</button>
+          <button onclick="jumpCategory('followers')" class="card flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold text-white active:scale-95">👥 Followers</button>
+          <button onclick="jumpCategory('comments')" class="card flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold text-white active:scale-95">💬 Comments</button>
+        </div>
+
+        <!-- Emerald Order Confirmation Card -->
+        <div id="order-confirm-card" class="hidden rounded-3xl border-2 border-emeraldAccent bg-emeraldCard p-4 shadow-soft fade-up">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emeraldBrand text-obsidian">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emeraldAccent text-bg">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </div>
               <div>
-                <h3 class="font-display text-base font-extrabold text-emerald-300">Your order received!</h3>
-                <p class="text-[11px] text-emerald-100/80">Saved live & queued for fast processing</p>
+                <h3 class="font-display text-base font-extrabold text-emerald-300">Your order received</h3>
+                <p class="text-[11px] text-emerald-100/80">Send on WhatsApp for fastest start</p>
               </div>
             </div>
-            <button onclick="document.getElementById('order-confirmation-card').classList.add('hidden')" class="rounded-lg bg-white/10 p-1 text-emerald-200 hover:bg-white/20">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+            <button onclick="document.getElementById('order-confirm-card').classList.add('hidden')" class="rounded-lg bg-white/10 px-2 py-1 text-xs text-emerald-200">✕</button>
           </div>
-
-          <div id="order-confirmation-details" class="mt-3 space-y-1.5 rounded-2xl bg-black/30 p-3 text-xs"></div>
-
+          <div id="order-confirm-body" class="mt-3 space-y-1.5 rounded-2xl bg-black/30 p-3 text-xs"></div>
           <div class="mt-3 space-y-2">
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/90">Send Order to WhatsApp Number</label>
-            <select id="confirm-order-wa-select" class="input-dark w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
-            <button id="confirm-order-wa-btn" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-waGreen py-3 text-sm font-extrabold text-obsidian shadow-lg transition hover:brightness-105 active:scale-95">
-              <span>📲</span> Send Order on WhatsApp
+            <select id="order-confirm-wa-select" class="field w-full rounded-xl px-3 text-xs font-semibold"></select>
+            <button id="order-confirm-wa-btn" class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-wa text-sm font-extrabold text-bg active:scale-95">
+              📲 Send Order on WhatsApp
             </button>
           </div>
         </div>
 
-        <!-- New Order Card -->
-        <div id="new-order-card" class="card-glass rounded-3xl p-4 shadow-xl">
+        <!-- NEW ORDER FORM CARD -->
+        <div id="new-order-section" class="card rounded-3xl p-4 shadow-soft">
           <div class="mb-3.5 flex items-center justify-between">
             <div>
               <h3 class="font-display text-base font-extrabold text-white">New Order</h3>
-              <p class="text-[11px] text-slate-400">Place an Instagram order in seconds</p>
+              <p class="text-[11px] text-slate-400">Select package & enter Instagram link</p>
             </div>
-            <button onclick="switchUserTab('support')" class="rounded-xl border border-violet-500/25 bg-surface2 px-2.5 py-1.5 text-[11px] font-semibold text-violet-300 hover:bg-surface3">
-              Price Chart
+            <button onclick="switchPage('prices')" class="min-h-[36px] rounded-xl border border-borderP bg-surface2 px-3 text-[11px] font-bold text-violet-300">Price List</button>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Search Service -->
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Search Service</label>
+              <input id="order-search" type="text" oninput="renderOrderSelectors()" placeholder="Search Views, Likes, Reposts, Followers..." class="field w-full rounded-2xl px-3.5 text-xs" />
+            </div>
+
+            <!-- Category Dropdown -->
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Category</label>
+              <select id="order-category" onchange="onCategoryChange()" class="field w-full rounded-2xl px-3.5 text-xs font-semibold">
+                <option value="all">All Categories</option>
+                <option value="views">👁️ Instagram Views</option>
+                <option value="likes">❤️ Instagram Likes</option>
+                <option value="reposts">🔁 Instagram Reposts</option>
+                <option value="followers">👥 Instagram Followers</option>
+                <option value="comments">💬 Comments / Custom</option>
+              </select>
+            </div>
+
+            <!-- Service / Package Dropdown -->
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Service / Package</label>
+              <select id="order-service" onchange="updateOrderPreview()" class="field w-full rounded-2xl px-3.5 text-xs font-bold"></select>
+            </div>
+
+            <!-- 4 Info Chips -->
+            <div class="rounded-2xl border border-borderP bg-inputBg p-3">
+              <div class="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+                <div class="rounded-xl bg-surface p-2">
+                  <p class="text-[9px] font-semibold uppercase text-slate-400">Speed</p>
+                  <p id="svc-speed" class="mt-0.5 text-[11px] font-bold text-white">-</p>
+                </div>
+                <div class="rounded-xl bg-surface p-2">
+                  <p class="text-[9px] font-semibold uppercase text-slate-400">Refill</p>
+                  <p id="svc-refill" class="mt-0.5 text-[11px] font-bold text-emeraldAccent">-</p>
+                </div>
+                <div class="rounded-xl bg-surface p-2">
+                  <p class="text-[9px] font-semibold uppercase text-slate-400">Start Time</p>
+                  <p id="svc-start" class="mt-0.5 text-[11px] font-bold text-violet-300">-</p>
+                </div>
+                <div class="rounded-xl bg-surface p-2">
+                  <p class="text-[9px] font-semibold uppercase text-slate-400">Quality</p>
+                  <p id="svc-quality" class="mt-0.5 text-[11px] font-bold text-white">-</p>
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between rounded-xl bg-surface px-3 py-1.5 text-[11px]">
+                <span class="text-slate-400">Average time</span>
+                <span id="svc-avg" class="font-bold text-white">-</span>
+              </div>
+              <p class="mt-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+                ⚠️ Make sure your Instagram account/post is <strong>PUBLIC</strong> before ordering. Never share your password.
+              </p>
+            </div>
+
+            <!-- Instagram Link -->
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Instagram Link</label>
+              <input id="order-link" type="text" placeholder="https://instagram.com/reel/... or @username" class="field w-full rounded-2xl px-3.5 text-xs" />
+            </div>
+
+            <!-- Quantity (Read-only for fixed packs) -->
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Quantity</label>
+              <input id="order-qty" type="number" readonly class="field w-full rounded-2xl px-3.5 text-xs font-bold opacity-85" />
+            </div>
+
+            <!-- Charge Box -->
+            <div class="rounded-2xl border border-violet-500/35 bg-gradient-to-r from-[#241b50] to-[#1a153a] p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-violet-200">Charge</span>
+                <span id="order-charge" class="font-display text-lg font-extrabold text-white">0 Tokens (₹0)</span>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Remaining Balance</span>
+                <span id="order-remaining" class="font-bold text-emeraldAccent">0 Tokens</span>
+              </div>
+              <button id="order-insufficient-link" onclick="goBuyTokens()" class="hidden mt-2 min-h-[38px] w-full rounded-xl border border-rose-500/40 bg-rose-500/15 text-xs font-bold text-rose-300">
+                + Buy Tokens Now
+              </button>
+            </div>
+
+            <button id="order-submit-btn" onclick="submitOrder()" class="btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl text-sm font-extrabold text-white shadow-glow">
+              Submit →
             </button>
           </div>
+        </div>
+      </section>
 
-          <!-- Search Service -->
-          <div class="mb-3">
-            <label class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Search Service</label>
-            <div class="relative">
-              <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
-              <input id="service-search-input" type="text" placeholder="Search Views, Likes, Reposts, Followers..." class="input-dark w-full rounded-2xl py-2.5 pl-9 pr-3 text-xs" />
-            </div>
+      <!-- ==================== PAGE: ORDERS HISTORY ==================== -->
+      <section id="page-orders" class="hidden space-y-3.5 fade-up">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-white">Orders History</h2>
+            <p class="text-[11px] text-slate-400">Live status updates</p>
           </div>
+          <button onclick="switchPage('home')" class="btn-primary min-h-[40px] rounded-xl px-3.5 text-xs font-bold text-white">+ New</button>
+        </div>
 
-          <!-- Category Selector Pills -->
-          <div class="mb-3">
-            <label class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Category</label>
-            <div id="category-pills" class="no-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
-            <p class="mt-1.5 flex items-center gap-1.5 text-[10px] text-violet-300/80">
-              <span>💬</span>
-              <span>Need Instagram Comments or custom packs? Request on WhatsApp!</span>
-            </p>
-          </div>
+        <div id="user-order-filters" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+          <button onclick="setUserOrderFilter('All')" data-f="All" class="uo-filter min-h-[38px] shrink-0 rounded-full bg-violet1 px-3.5 text-[11px] font-bold text-white">All</button>
+          <button onclick="setUserOrderFilter('Pending')" data-f="Pending" class="uo-filter min-h-[38px] shrink-0 rounded-full bg-surface px-3.5 text-[11px] font-semibold text-slate-300 border border-borderP">Pending</button>
+          <button onclick="setUserOrderFilter('In Progress')" data-f="In Progress" class="uo-filter min-h-[38px] shrink-0 rounded-full bg-surface px-3.5 text-[11px] font-semibold text-slate-300 border border-borderP">In Progress</button>
+          <button onclick="setUserOrderFilter('Completed')" data-f="Completed" class="uo-filter min-h-[38px] shrink-0 rounded-full bg-surface px-3.5 text-[11px] font-semibold text-slate-300 border border-borderP">Completed</button>
+          <button onclick="setUserOrderFilter('Cancelled')" data-f="Cancelled" class="uo-filter min-h-[38px] shrink-0 rounded-full bg-surface px-3.5 text-[11px] font-semibold text-slate-300 border border-borderP">Cancelled</button>
+        </div>
 
-          <!-- Service / Package Selector -->
-          <div class="mb-3">
-            <label class="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              <span>Select Package</span>
-              <span id="pkg-count-label" class="text-violet-400"></span>
-            </label>
-            <div id="package-list" class="max-h-72 space-y-2 overflow-y-auto pr-0.5"></div>
-          </div>
+        <div id="user-orders-list" class="space-y-3"></div>
+      </section>
 
-          <!-- Selected Service Info Badges (3-Column Grid) -->
-          <div id="selected-service-info" class="mb-3 rounded-2xl border border-violet-500/20 bg-[#120F24] p-3">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="rounded-xl bg-surface2/90 px-2 py-2">
-                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Speed</p>
-                <p id="info-speed" class="mt-0.5 text-xs font-bold text-white">-</p>
-              </div>
-              <div class="rounded-xl bg-surface2/90 px-2 py-2">
-                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Refill</p>
-                <p id="info-refill" class="mt-0.5 text-xs font-bold text-emerald-400">-</p>
-              </div>
-              <div class="rounded-xl bg-surface2/90 px-2 py-2">
-                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Quality</p>
-                <p id="info-quality" class="mt-0.5 text-xs font-bold text-violet-300">-</p>
+      <!-- ==================== PAGE: BUY TOKENS (UPI + QR + UTR) ==================== -->
+      <section id="page-tokens" class="hidden space-y-3.5 fade-up">
+        <div class="rounded-3xl border border-violet-500/30 bg-gradient-to-br from-[#231b4e] to-[#141126] p-4">
+          <h2 class="font-display text-lg font-extrabold text-white">🪙 Buy Tokens</h2>
+          <p class="mt-0.5 text-xs text-violet-200"><span id="buy-rate-text">1 Token = ₹1</span> • Pay UPI → Submit UTR → Get Approved!</p>
+        </div>
+
+        <!-- Token Confirmation Card -->
+        <div id="token-confirm-card" class="hidden rounded-3xl border-2 border-emeraldAccent bg-emeraldCard p-4 fade-up">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emeraldAccent text-bg">✓</div>
+              <div>
+                <h3 class="font-display text-base font-extrabold text-emerald-300">Payment Request Sent!</h3>
+                <p class="text-[11px] text-emerald-100/80">Send UTR on WhatsApp for quick approval</p>
               </div>
             </div>
-            <div class="mt-2.5 flex items-center justify-between rounded-xl bg-surface2/60 px-3 py-1.5 text-[11px]">
-              <span class="text-slate-400">Average time</span>
-              <span id="info-avgtime" class="font-bold text-white">-</span>
+            <button onclick="document.getElementById('token-confirm-card').classList.add('hidden')" class="rounded-lg bg-white/10 px-2 py-1 text-xs text-emerald-200">✕</button>
+          </div>
+          <div id="token-confirm-body" class="mt-3 space-y-1 rounded-2xl bg-black/30 p-3 text-xs"></div>
+          <div class="mt-3 space-y-2">
+            <select id="token-confirm-wa-select" class="field w-full rounded-xl px-3 text-xs font-semibold"></select>
+            <button id="token-confirm-wa-btn" class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-wa text-sm font-extrabold text-bg active:scale-95">
+              📲 Send UTR Request on WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Amount Chips -->
+        <div class="card rounded-3xl p-4">
+          <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Quick Amount (₹)</p>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setTokenAmt(39)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹39</button>
+            <button onclick="setTokenAmt(56)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹56</button>
+            <button onclick="setTokenAmt(69)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹69</button>
+            <button onclick="setTokenAmt(100)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹100</button>
+            <button onclick="setTokenAmt(200)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹200</button>
+            <button onclick="setTokenAmt(349)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹349</button>
+            <button onclick="setTokenAmt(500)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹500</button>
+            <button onclick="setTokenAmt(1000)" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 text-xs font-bold text-white active:scale-95">₹1000</button>
+          </div>
+        </div>
+
+        <!-- Dynamic UPI QR Card -->
+        <div class="card rounded-3xl p-4 text-center">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-violet-300">Scan & Pay via UPI</p>
+          <p class="text-[10px] text-slate-400">FamApp • PhonePe • Google Pay • Paytm</p>
+
+          <div class="mx-auto mt-3 flex h-[206px] w-[206px] items-center justify-center rounded-2xl bg-white p-2.5 shadow-lg">
+            <div id="upi-qr-box" class="qr-box"></div>
+            <div id="upi-qr-fallback" class="hidden text-center text-[11px] font-semibold text-slate-800">
+              QR unavailable.<br/>Copy UPI ID below.
             </div>
-            <div class="mt-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[11px] leading-relaxed text-amber-100/85">
-              <strong class="text-amber-300">Description:</strong> Keep your Instagram account <strong>PUBLIC</strong> before ordering. Do not change username while the order is in progress. Never share your password!
+          </div>
+
+          <div class="mt-3 flex items-center justify-between rounded-2xl border border-borderP bg-inputBg px-3.5 py-2">
+            <div class="text-left">
+              <p class="text-[9px] font-bold uppercase text-slate-400">UPI ID</p>
+              <p id="upi-id-text" class="font-mono text-sm font-bold text-white">jogesh1@fam</p>
+            </div>
+            <button onclick="copyUpi()" class="min-h-[40px] rounded-xl bg-violet1 px-3.5 text-xs font-bold text-white active:scale-95">Copy</button>
+          </div>
+
+          <a id="upi-app-link" href="#" class="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-emeraldAccent/40 bg-emeraldAccent/15 text-xs font-extrabold text-emerald-300">
+            ⚡ Pay via UPI App (₹<span id="upi-amt-btn">100</span>)
+          </a>
+        </div>
+
+        <!-- Submit Payment Proof Form -->
+        <div class="card rounded-3xl p-4 space-y-3">
+          <h3 class="font-display text-base font-extrabold text-white">Submit Payment Proof</h3>
+          <div>
+            <label class="mb-1 block text-[10px] font-bold uppercase text-slate-400">Amount Paid (₹)</label>
+            <input id="pay-amount" type="number" min="1" value="100" oninput="renderUpiQR()" class="field w-full rounded-2xl px-3.5 text-sm font-bold" />
+            <p class="mt-1 text-[11px] font-semibold text-emeraldAccent">Tokens: 🪙 <span id="pay-tokens-preview">100</span></p>
+          </div>
+          <div>
+            <label class="mb-1 block text-[10px] font-bold uppercase text-slate-400">UTR / Transaction ID (Required)</label>
+            <input id="pay-utr" type="text" placeholder="e.g. 436512345678" class="field w-full rounded-2xl px-3.5 font-mono text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[10px] font-bold uppercase text-slate-400">Note (Optional)</label>
+            <input id="pay-note" type="text" placeholder="Sender name or UPI" class="field w-full rounded-2xl px-3.5 text-xs" />
+          </div>
+          <button id="pay-submit-btn" onclick="submitTokenRequest()" class="btn-primary flex min-h-[48px] w-full items-center justify-center rounded-2xl text-sm font-extrabold text-white shadow-glow">
+            Submit UTR Request
+          </button>
+        </div>
+
+        <!-- Token Request History -->
+        <div class="card rounded-3xl p-4">
+          <h3 class="mb-2.5 font-display text-sm font-extrabold text-white">Token Request History</h3>
+          <div id="user-requests-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: PRICE CHART & FAQ ==================== -->
+      <section id="page-prices" class="hidden space-y-3.5 fade-up">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-white">Price Chart & FAQ</h2>
+          <p class="text-[11px] text-slate-400">All 21 active Instagram packages (1 Token = ₹1)</p>
+        </div>
+        <div id="price-chart-container" class="space-y-3"></div>
+
+        <div class="card rounded-3xl p-4 space-y-2">
+          <h3 class="font-display text-sm font-extrabold text-white">❓ FAQ</h3>
+          <details class="rounded-2xl bg-surface2 p-3 text-xs">
+            <summary class="cursor-pointer font-bold text-white">Does my profile need to be public?</summary>
+            <p class="mt-2 text-slate-300">Yes! Your Instagram account/post must be PUBLIC before placing any order.</p>
+          </details>
+          <details class="rounded-2xl bg-surface2 p-3 text-xs">
+            <summary class="cursor-pointer font-bold text-white">How fast are tokens verified?</summary>
+            <p class="mt-2 text-slate-300">Usually within 2–10 minutes after submitting your UTR and sending it on WhatsApp.</p>
+          </details>
+          <details class="rounded-2xl bg-surface2 p-3 text-xs">
+            <summary class="cursor-pointer font-bold text-white">What if an order is cancelled?</summary>
+            <p class="mt-2 text-slate-300">If cancelled by Admin, 100% of your tokens are refunded back to your wallet automatically.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: SUPPORT ==================== -->
+      <section id="page-support" class="hidden space-y-3.5 fade-up">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-white">WhatsApp Support</h2>
+          <p class="text-[11px] text-slate-400">Chat directly with any of our 3 support numbers</p>
+        </div>
+        <div id="support-page-list" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM LEFT) -->
+    <button onclick="openWaSheet()" aria-label="WhatsApp Support" class="wa-pulse fixed bottom-20 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-wa text-white shadow-xl active:scale-95">
+      <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.185 1.565 5.936l-1.565 5.714 5.847-1.533c1.696.925 3.639 1.453 5.706 1.453 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+    </button>
+
+    <!-- FIXED BOTTOM NAV -->
+    <nav class="pb-safe fixed bottom-0 left-1/2 z-40 flex w-full max-w-[480px] -translate-x-1/2 items-center justify-around border-t border-borderP bg-[#0f0d1e]/95 px-2 py-2 backdrop-blur-xl">
+      <button onclick="switchPage('home')" data-nav="home" class="nav-btn flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-3 text-violet-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5.5v-6.5h-5V22H4a1 1 0 01-1-1v-10.5z"/></svg>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+      <button onclick="switchPage('orders')" data-nav="orders" class="nav-btn flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-3 text-slate-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+        <span class="text-[10px] font-semibold">Orders</span>
+      </button>
+      <button onclick="jumpNewOrder()" aria-label="New Order" class="btn-primary -mt-7 flex h-14 w-14 items-center justify-center rounded-full border-4 border-bg text-white shadow-glow">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      </button>
+      <button onclick="switchPage('tokens')" data-nav="tokens" class="nav-btn flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-3 text-slate-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1"/></svg>
+        <span class="text-[10px] font-semibold">Tokens</span>
+      </button>
+      <button onclick="switchPage('support')" data-nav="support" class="nav-btn flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-3 text-slate-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        <span class="text-[10px] font-semibold">Support</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== EXECUTIVE ADMIN PANEL ==================== -->
+  <div id="admin-shell" class="hidden min-h-screen w-full flex-col bg-bg text-slate-100">
+    <header class="sticky top-0 z-40 flex items-center justify-between border-b border-borderP bg-surface px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet1 to-violet2 text-lg shadow-glow">🛡️</span>
+        <div>
+          <h1 class="font-display text-sm font-extrabold text-white">GROWWITHROCKET Admin</h1>
+          <p id="admin-signed-email" class="text-[10px] text-emeraldAccent">Signed in</p>
+        </div>
+      </div>
+      <button onclick="exitAdmin()" class="min-h-[40px] rounded-xl border border-borderP bg-surface2 px-3 text-xs font-bold text-white">← Back</button>
+    </header>
+
+    <div class="no-scrollbar sticky top-[65px] z-30 flex gap-2 overflow-x-auto border-b border-borderP bg-bg/95 px-4 py-2.5 backdrop-blur-xl">
+      <button onclick="switchAdminTab('overview')" data-at="overview" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-violet1 px-3.5 text-xs font-bold text-white">Overview</button>
+      <button onclick="switchAdminTab('requests')" data-at="requests" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Token Requests <span id="adm-cnt-pay" class="ml-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] text-bg">0</span></button>
+      <button onclick="switchAdminTab('orders')" data-at="orders" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Orders <span id="adm-cnt-ord" class="ml-1 rounded-full bg-violet1 px-1.5 py-0.5 text-[10px] text-white">0</span></button>
+      <button onclick="switchAdminTab('services')" data-at="services" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Services & Prices</button>
+      <button onclick="switchAdminTab('users')" data-at="users" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Users</button>
+      <button onclick="switchAdminTab('notifs')" data-at="notifs" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Notifications</button>
+      <button onclick="switchAdminTab('settings')" data-at="settings" class="at-btn min-h-[40px] shrink-0 rounded-xl bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Settings & Backup</button>
+    </div>
+
+    <div class="mx-auto w-full max-w-5xl flex-1 p-4 pb-16">
+      <!-- OVERVIEW -->
+      <div id="at-overview" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div class="card rounded-2xl p-3.5"><p class="text-[10px] uppercase text-slate-400">Approved Revenue</p><p id="kpi-rev" class="mt-1 font-display text-xl font-extrabold text-emeraldAccent">₹0</p></div>
+          <div class="card rounded-2xl p-3.5"><p class="text-[10px] uppercase text-slate-400">Pending Pay</p><p id="kpi-ppay" class="mt-1 font-display text-xl font-extrabold text-amber-400">0</p></div>
+          <div class="card rounded-2xl p-3.5"><p class="text-[10px] uppercase text-slate-400">Pending Orders</p><p id="kpi-pord" class="mt-1 font-display text-xl font-extrabold text-rose-400">0</p></div>
+          <div class="card rounded-2xl p-3.5"><p class="text-[10px] uppercase text-slate-400">Completed</p><p id="kpi-comp" class="mt-1 font-display text-xl font-extrabold text-emeraldAccent">0</p></div>
+          <div class="card rounded-2xl p-3.5"><p class="text-[10px] uppercase text-slate-400">Total Users</p><p id="kpi-users" class="mt-1 font-display text-xl font-extrabold text-white">0</p></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="seedDefaultServices()" class="btn-primary min-h-[44px] rounded-2xl px-4 text-xs font-bold text-white">⚡ Load Default 21 Packages to Firestore</button>
+          <button onclick="switchAdminTab('requests')" class="min-h-[44px] rounded-2xl border border-amber-500/40 bg-amber-500/15 px-4 text-xs font-bold text-amber-300">Jump to Pending Requests</button>
+        </div>
+        <div class="card rounded-3xl p-4">
+          <h3 class="mb-3 font-display text-sm font-extrabold text-white">Orders & Revenue by Category</h3>
+          <div id="adm-cat-chart" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TOKEN REQUESTS -->
+      <div id="at-requests" class="hidden space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setAdmPayFilter('Pending')" data-ap="Pending" class="ap-btn min-h-[38px] rounded-full bg-amber-500 px-3.5 text-xs font-bold text-bg">Pending</button>
+          <button onclick="setAdmPayFilter('Approved')" data-ap="Approved" class="ap-btn min-h-[38px] rounded-full bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Approved</button>
+          <button onclick="setAdmPayFilter('Rejected')" data-ap="Rejected" class="ap-btn min-h-[38px] rounded-full bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Rejected</button>
+        </div>
+        <div id="adm-requests-list" class="grid gap-3 md:grid-cols-2"></div>
+      </div>
+
+      <!-- ORDERS -->
+      <div id="at-orders" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setAdmOrdFilter('Pending')" data-ao="Pending" class="ao-btn min-h-[38px] rounded-full bg-violet1 px-3.5 text-xs font-bold text-white">Pending</button>
+            <button onclick="setAdmOrdFilter('In Progress')" data-ao="In Progress" class="ao-btn min-h-[38px] rounded-full bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">In Progress</button>
+            <button onclick="setAdmOrdFilter('Completed')" data-ao="Completed" class="ao-btn min-h-[38px] rounded-full bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Completed</button>
+            <button onclick="setAdmOrdFilter('Cancelled')" data-ao="Cancelled" class="ao-btn min-h-[38px] rounded-full bg-surface px-3.5 text-xs font-semibold text-slate-300 border border-borderP">Cancelled</button>
+          </div>
+          <input id="adm-ord-search" oninput="renderAdminOrders()" type="text" placeholder="Search ID / Link / User..." class="field w-full rounded-xl px-3 text-xs sm:w-56" />
+        </div>
+        <div id="adm-orders-list" class="grid gap-3 md:grid-cols-2"></div>
+      </div>
+
+      <!-- SERVICES -->
+      <div id="at-services" class="hidden space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openSvcModal(null)" class="btn-primary min-h-[44px] rounded-xl px-4 text-xs font-bold text-white">+ Add Service</button>
+          <button onclick="seedDefaultServices()" class="min-h-[44px] rounded-xl border border-borderP bg-surface2 px-4 text-xs font-bold text-violet-300">Load Default 21 Packages</button>
+        </div>
+        <div id="adm-services-list" class="grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- USERS -->
+      <div id="at-users" class="hidden space-y-3">
+        <input id="adm-user-search" oninput="renderAdminUsers()" type="text" placeholder="Search Name, Phone or Email..." class="field w-full rounded-xl px-3.5 text-xs sm:w-72" />
+        <div id="adm-users-list" class="grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div id="at-notifs" class="hidden max-w-lg space-y-4">
+        <div class="card rounded-3xl p-4 space-y-3">
+          <h3 class="font-display text-sm font-extrabold text-white">📢 Announcement Banner</h3>
+          <textarea id="adm-ann-text" rows="2" class="field w-full rounded-xl p-3 text-xs"></textarea>
+          <button onclick="saveAnnouncement()" class="btn-primary min-h-[44px] w-full rounded-xl text-xs font-bold text-white">Update Banner</button>
+        </div>
+        <div class="card rounded-3xl p-4 space-y-3">
+          <h3 class="font-display text-sm font-extrabold text-white">🔔 Push Bell Notification</h3>
+          <input id="adm-notif-title" type="text" placeholder="Title (e.g. Flash Sale!)" class="field w-full rounded-xl px-3 text-xs" />
+          <textarea id="adm-notif-msg" rows="2" placeholder="Message..." class="field w-full rounded-xl p-3 text-xs"></textarea>
+          <button onclick="pushNotif()" class="min-h-[44px] w-full rounded-xl bg-emeraldAccent text-xs font-extrabold text-bg">Send Notification</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS & BACKUP -->
+      <div id="at-settings" class="hidden grid gap-4 md:grid-cols-2">
+        <div class="card rounded-3xl p-4 space-y-3">
+          <h3 class="font-display text-sm font-extrabold text-white">⚙️ App Settings</h3>
+          <input id="s-brand" type="text" placeholder="Brand Name" class="field w-full rounded-xl px-3 text-xs" />
+          <input id="s-rate" type="text" placeholder="Token Rate Label (1 Token = ₹1)" class="field w-full rounded-xl px-3 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="s-upi" type="text" placeholder="UPI ID" class="field w-full rounded-xl px-3 font-mono text-xs" />
+            <input id="s-upiname" type="text" placeholder="UPI Payee Name" class="field w-full rounded-xl px-3 text-xs" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="s-wa1" type="text" placeholder="WA #1" class="field w-full rounded-xl px-3 font-mono text-xs" />
+            <input id="s-wa2" type="text" placeholder="WA #2" class="field w-full rounded-xl px-3 font-mono text-xs" />
+            <input id="s-wa3" type="text" placeholder="WA #3" class="field w-full rounded-xl px-3 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[10px] font-bold uppercase text-rose-300">Admin PIN (Change from 2580)</label>
+            <input id="s-pin" type="text" maxlength="12" class="field w-full rounded-xl px-3 font-mono text-xs" />
+          </div>
+          <button onclick="saveSettings()" class="btn-primary min-h-[46px] w-full rounded-2xl text-xs font-extrabold text-white">Save Settings</button>
+        </div>
+
+        <div class="card rounded-3xl p-4 space-y-2.5">
+          <h3 class="font-display text-sm font-extrabold text-white">💾 Export & Backups</h3>
+          <button onclick="exportOrdersCSV()" class="min-h-[44px] w-full rounded-xl bg-surface2 text-xs font-bold text-white border border-borderP">📄 Export Orders CSV</button>
+          <button onclick="exportRequestsCSV()" class="min-h-[44px] w-full rounded-xl bg-surface2 text-xs font-bold text-white border border-borderP">📄 Export Token Requests CSV</button>
+          <button onclick="exportJSON()" class="min-h-[44px] w-full rounded-xl bg-violet1/20 text-xs font-bold text-violet-200 border border-violet-500/30">🗄️ Export Full JSON Backup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div id="drawer-bg" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
+  <aside id="drawer" class="fixed left-0 top-0 z-[60] flex h-full w-72 -translate-x-full flex-col border-r border-borderP bg-surface p-4 transition-transform duration-200">
+    <div class="flex items-center justify-between border-b border-borderP pb-3">
+      <span class="font-display text-base font-extrabold text-white">🚀 GROWWITHROCKET</span>
+      <button onclick="closeDrawer()" class="h-9 w-9 rounded-xl bg-surface2 text-slate-300">✕</button>
+    </div>
+    <nav class="mt-3 flex-1 space-y-1 text-xs font-semibold">
+      <button onclick="closeDrawer(); switchPage('home')" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-slate-200 hover:bg-surface2">🏠 Home</button>
+      <button onclick="closeDrawer(); jumpNewOrder()" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-slate-200 hover:bg-surface2">➕ New Order</button>
+      <button onclick="closeDrawer(); switchPage('orders')" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-slate-200 hover:bg-surface2">📦 Orders</button>
+      <button onclick="closeDrawer(); switchPage('tokens')" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-slate-200 hover:bg-surface2">🪙 Buy Tokens</button>
+      <button onclick="closeDrawer(); switchPage('prices')" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-slate-200 hover:bg-surface2">📊 Price Chart & FAQ</button>
+      <button onclick="closeDrawer(); switchPage('support')" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-wa hover:bg-surface2">💬 Support</button>
+      <div class="my-2 border-t border-borderP"></div>
+      <button onclick="closeDrawer(); openAdminPinModal()" class="flex min-h-[44px] w-full items-center gap-3 rounded-xl border border-violet-500/30 bg-violet1/15 px-3 text-violet-200">🛡️ Admin Panel</button>
+    </nav>
+    <button onclick="doLogout()" class="min-h-[44px] w-full rounded-xl bg-rose-500/15 text-xs font-bold text-rose-300">🚪 Logout</button>
+  </aside>
+
+  <!-- WHATSAPP BOTTOM SHEET -->
+  <div id="wa-sheet" class="hidden fixed inset-0 z-[90] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="card w-full max-w-sm rounded-t-3xl p-5 sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-extrabold text-white">💬 Choose WhatsApp Support</h3>
+          <p class="text-[11px] text-slate-400">Tap any number to chat instantly</p>
+        </div>
+        <button onclick="closeModal('wa-sheet')" class="h-9 w-9 rounded-xl bg-surface2 text-slate-300">✕</button>
+      </div>
+      <div id="wa-sheet-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS SHEET -->
+  <div id="notif-sheet" class="hidden fixed inset-0 z-[90] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="card max-h-[75vh] w-full max-w-sm overflow-y-auto rounded-t-3xl p-5 sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="font-display text-base font-extrabold text-white">🔔 Notifications</h3>
+        <button onclick="closeModal('notif-sheet')" class="h-9 w-9 rounded-xl bg-surface2 text-slate-300">✕</button>
+      </div>
+      <div id="notif-sheet-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="card w-full max-w-xs rounded-3xl p-5 text-center">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-violet1/20 text-2xl">🛡️</div>
+      <h3 class="mt-3 font-display text-base font-extrabold text-white">Admin PIN Lock</h3>
+      <p class="mt-1 text-[11px] text-slate-400">Default PIN is 2580</p>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="••••" class="field mt-3 w-full rounded-2xl px-4 text-center font-mono text-xl tracking-[0.4em]" />
+      <button onclick="checkAdminPin()" class="btn-primary mt-3 min-h-[46px] w-full rounded-2xl text-xs font-extrabold text-white">Unlock Admin</button>
+      <button onclick="closeModal('admin-pin-modal')" class="mt-2 min-h-[40px] w-full rounded-xl bg-surface2 text-xs font-semibold text-slate-300">Cancel</button>
+    </div>
+  </div>
+
+  <!-- SERVICE ADD/EDIT MODAL -->
+  <div id="svc-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="card max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl p-5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-extrabold text-white">Add / Edit Package</h3>
+        <button onclick="closeModal('svc-modal')" class="h-9 w-9 rounded-xl bg-surface2 text-slate-300">✕</button>
+      </div>
+      <input id="m-svc-id" type="hidden" />
+      <select id="m-svc-cat" class="field w-full rounded-xl px-3 text-xs">
+        <option value="views">👁️ Instagram Views</option>
+        <option value="likes">❤️ Instagram Likes</option>
+        <option value="reposts">🔁 Instagram Reposts</option>
+        <option value="followers">👥 Instagram Followers</option>
+        <option value="comments">💬 Instagram Comments</option>
+      </select>
+      <input id="m-svc-name" type="text" placeholder="Package Name (e.g. 20K Views)" class="field w-full rounded-xl px-3 text-xs" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="m-svc-qty" type="number" placeholder="Quantity (20000)" class="field w-full rounded-xl px-3 text-xs" />
+        <input id="m-svc-price" type="number" placeholder="Price Tokens (39)" class="field w-full rounded-xl px-3 text-xs" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="m-svc-speed" type="text" placeholder="Speed (Fast)" class="field w-full rounded-xl px-3 text-xs" />
+        <input id="m-svc-refill" type="text" placeholder="Refill (No Refill)" class="field w-full rounded-xl px-3 text-xs" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <input id="m-svc-start" type="text" placeholder="Start (0-15m)" class="field w-full rounded-xl px-3 text-xs" />
+        <input id="m-svc-avg" type="text" placeholder="Avg (15-45m)" class="field w-full rounded-xl px-3 text-xs" />
+        <input id="m-svc-qual" type="text" placeholder="High Quality" class="field w-full rounded-xl px-3 text-xs" />
+      </div>
+      <textarea id="m-svc-desc" rows="2" placeholder="Description" class="field w-full rounded-xl p-3 text-xs"></textarea>
+      <label class="flex items-center gap-2 text-xs text-slate-200"><input id="m-svc-active" type="checkbox" checked class="h-4 w-4 accent-emeraldAccent" /> Active</label>
+      <button onclick="saveSvcModal()" class="btn-primary min-h-[46px] w-full rounded-2xl text-xs font-extrabold text-white">Save Package</button>
+    </div>
+  </div>
+
+  <!-- ADJUST USER TOKENS MODAL -->
+  <div id="adj-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="card w-full max-w-xs rounded-3xl p-5 space-y-3">
+      <h3 class="font-display text-base font-extrabold text-white">± Adjust Tokens</h3>
+      <p id="adj-name" class="text-xs text-slate-400">User</p>
+      <input id="adj-uid" type="hidden" />
+      <input id="adj-amt" type="number" placeholder="+100 or -50" class="field w-full rounded-xl px-3 font-mono text-sm" />
+      <button onclick="confirmAdjTokens()" class="btn-primary min-h-[46px] w-full rounded-2xl text-xs font-extrabold text-white">Update Wallet</button>
+      <button onclick="closeModal('adj-modal')" class="min-h-[40px] w-full rounded-xl bg-surface2 text-xs font-semibold text-slate-300">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE v10.12.5 APP MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      addDoc,
+      collection,
+      onSnapshot,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    // EXACT USER FIREBASE CONFIGURATION
+    const firebaseConfig = {
+      apiKey: "AIzaSyA1yJ2Zu11q2Bqixc1PuCwX7m0h86p36ds",
+      authDomain: "growwithrocket.firebaseapp.com",
+      projectId: "growwithrocket",
+      storageBucket: "growwithrocket.firebasestorage.app",
+      messagingSenderId: "580906262217",
+      appId: "1:580906262217:web:fb9ee8a8453edc13a9b718"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DEFAULT SETTINGS
+    const DEFAULT_SETTINGS = {
+      brandName: "GROWWITHROCKET",
+      tokenRateLabel: "1 Token = ₹1",
+      upiId: "jogesh1@fam",
+      upiName: "GROWWITHROCKET",
+      whatsappNumbers: ["9365583548", "9957319686", "6901437800"],
+      announcement: "Welcome to GROWWITHROCKET 🚀 Add tokens via UPI (jogesh1@fam), send UTR on WhatsApp for instant approval!",
+      adminPin: "2580"
+    };
+
+    // EXACT 21 DEFAULT PACKAGES
+    const DEFAULT_SERVICES = [
+      // 1. Instagram Views
+      { id: "views_20k", category: "views", name: "20K Views", quantity: 20000, priceTokens: 39, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "15–45 mins", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 1 },
+      { id: "views_50k", category: "views", name: "50K Views", quantity: 50000, priceTokens: 56, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "20–60 mins", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 2 },
+      { id: "views_100k", category: "views", name: "100K Views", quantity: 100000, priceTokens: 84, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "30–90 mins", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 3 },
+      { id: "views_200k", category: "views", name: "200K Views", quantity: 200000, priceTokens: 112, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "1–2 hours", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 4 },
+      { id: "views_500k", category: "views", name: "500K Views", quantity: 500000, priceTokens: 259, speed: "Fast", refill: "No Refill", startTime: "0–30 Mins", avgTime: "2–4 hours", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 5 },
+      { id: "views_1m", category: "views", name: "1M Views", quantity: 1000000, priceTokens: 452, speed: "Fast", refill: "No Refill", startTime: "0–30 Mins", avgTime: "3–8 hours", quality: "High Quality", description: "Instagram Reels/Video Views. Keep account PUBLIC.", active: true, sortOrder: 6 },
+      // 2. Instagram Likes
+      { id: "likes_1k", category: "likes", name: "1K Likes", quantity: 1000, priceTokens: 29, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "15–45 mins", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 7 },
+      { id: "likes_2k", category: "likes", name: "2K Likes", quantity: 2000, priceTokens: 55, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "20–60 mins", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 8 },
+      { id: "likes_3k", category: "likes", name: "3K Likes", quantity: 3000, priceTokens: 63, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "25–60 mins", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 9 },
+      { id: "likes_4k", category: "likes", name: "4K Likes", quantity: 4000, priceTokens: 82, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "30–75 mins", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 10 },
+      { id: "likes_5k", category: "likes", name: "5K Likes", quantity: 5000, priceTokens: 107, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "30–90 mins", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 11 },
+      { id: "likes_10k", category: "likes", name: "10K Likes", quantity: 10000, priceTokens: 210, speed: "Fast", refill: "No Refill", startTime: "0–30 Mins", avgTime: "1–3 hours", quality: "High Quality", description: "Instagram Post/Reel Likes. Keep account PUBLIC.", active: true, sortOrder: 12 },
+      // 3. Instagram Reposts
+      { id: "reposts_1k", category: "reposts", name: "1K Reposts", quantity: 1000, priceTokens: 69, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "15–45 mins", quality: "High Quality", description: "Instagram Reposts/Shares. Keep account PUBLIC.", active: true, sortOrder: 13 },
+      { id: "reposts_2k", category: "reposts", name: "2K Reposts", quantity: 2000, priceTokens: 119, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "30–60 mins", quality: "High Quality", description: "Instagram Reposts/Shares. Keep account PUBLIC.", active: true, sortOrder: 14 },
+      { id: "reposts_3k", category: "reposts", name: "3K Reposts", quantity: 3000, priceTokens: 169, speed: "Fast", refill: "No Refill", startTime: "0–15 Mins", avgTime: "30–90 mins", quality: "High Quality", description: "Instagram Reposts/Shares. Keep account PUBLIC.", active: true, sortOrder: 15 },
+      { id: "reposts_5k", category: "reposts", name: "5K Reposts", quantity: 5000, priceTokens: 249, speed: "Fast", refill: "No Refill", startTime: "0–30 Mins", avgTime: "1–3 hours", quality: "High Quality", description: "Instagram Reposts/Shares. Keep account PUBLIC.", active: true, sortOrder: 16 },
+      { id: "reposts_10k", category: "reposts", name: "10K Reposts", quantity: 10000, priceTokens: 449, speed: "Fast", refill: "No Refill", startTime: "0–30 Mins", avgTime: "2–5 hours", quality: "High Quality", description: "Instagram Reposts/Shares. Keep account PUBLIC.", active: true, sortOrder: 17 },
+      // 4. Instagram Followers
+      { id: "followers_1k", category: "followers", name: "1K Followers", quantity: 1000, priceTokens: 69, speed: "Steady", refill: "30 Days Refill", startTime: "0–30 Mins", avgTime: "1–3 hours", quality: "High Quality", description: "Instagram Followers. Keep profile PUBLIC.", active: true, sortOrder: 18 },
+      { id: "followers_2k", category: "followers", name: "2K Followers", quantity: 2000, priceTokens: 139, speed: "Steady", refill: "30 Days Refill", startTime: "0–30 Mins", avgTime: "2–4 hours", quality: "High Quality", description: "Instagram Followers. Keep profile PUBLIC.", active: true, sortOrder: 19 },
+      { id: "followers_5k", category: "followers", name: "5K Followers", quantity: 5000, priceTokens: 349, speed: "Steady", refill: "30 Days Refill", startTime: "0–60 Mins", avgTime: "3–8 hours", quality: "High Quality", description: "Instagram Followers. Keep profile PUBLIC.", active: true, sortOrder: 20 },
+      { id: "followers_10k", category: "followers", name: "10K Followers", quantity: 10000, priceTokens: 699, speed: "Steady", refill: "30 Days Refill", startTime: "0–60 Mins", avgTime: "6–18 hours", quality: "High Quality", description: "Instagram Followers. Keep profile PUBLIC.", active: true, sortOrder: 21 }
+    ];
+
+    const CAT_LABELS = {
+      views: "👁️ Instagram Views",
+      likes: "❤️ Instagram Likes",
+      reposts: "🔁 Instagram Reposts",
+      followers: "👥 Instagram Followers",
+      comments: "💬 Comments / Custom"
+    };
+
+    // GLOBAL STATE
+    const S = {
+      user: null,
+      profile: null,
+      authMode: 'login',
+      settings: { ...DEFAULT_SETTINGS },
+      services: [...DEFAULT_SERVICES],
+      orders: [],
+      requests: [],
+      users: [],
+      notifs: [],
+      unreadNotifs: 0,
+      uOrderFilter: 'All',
+      admPayFilter: 'Pending',
+      admOrdFilter: 'Pending',
+      qrInstance: null,
+      unsubs: []
+    };
+
+    // SECURITY: XSS ESCAPE HELPER
+    const esc = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    const toast = (msg, type = 'info') => {
+      const box = document.getElementById('toast-root');
+      const cls = {
+        success: 'bg-emeraldCard border-emeraldAccent text-emerald-200',
+        error: 'bg-[#2a1119] border-rose-500 text-rose-200',
+        warning: 'bg-[#2a200d] border-amber-500 text-amber-200',
+        info: 'bg-surface border-violet-500 text-violet-100'
+      }[type] || 'bg-surface border-violet-500 text-white';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-xl fade-up ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    };
+
+    const showSetupAlert = (err) => {
+      const code = err?.code || '';
+      let msg = '';
+      if (code === 'auth/operation-not-allowed') {
+        msg = 'Please enable Email/Password Authentication in Firebase Console → Authentication → Sign-in method.';
+      } else if (code === 'permission-denied') {
+        msg = 'Firestore permission denied! Update your Cloud Firestore Security Rules in Firebase Console.';
+      } else {
+        return;
+      }
+      document.getElementById('auth-setup-alert-text').textContent = msg;
+      document.getElementById('auth-setup-alert').classList.remove('hidden');
+      document.getElementById('global-setup-text').textContent = msg;
+      document.getElementById('global-setup-banner').classList.remove('hidden');
+    };
+
+    const copyTxt = (t, label = 'Copied!') => {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(label, 'success'); }
+      catch { toast('Copy failed', 'error'); }
+      ta.remove();
+    };
+
+    const openWa = (num, text) => {
+      const digits = String(num || S.settings.whatsappNumbers[0]).replace(/\D/g, '').slice(-10);
+      window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(text)}`, '_blank');
+    };
+
+    const genId = (p) => `${p}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const fmtDate = (ts) => {
+      if (!ts) return 'Just now';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    };
+
+    const badgeHtml = (st) => {
+      const m = {
+        'Pending': 'bg-amber-500/20 text-amber-300 border-amber-500/35',
+        'In Progress': 'bg-sky-500/20 text-sky-300 border-sky-500/35',
+        'Completed': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35',
+        'Approved': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35',
+        'Cancelled': 'bg-rose-500/20 text-rose-300 border-rose-500/35',
+        'Rejected': 'bg-rose-500/20 text-rose-300 border-rose-500/35'
+      }[st] || 'bg-surface2 text-slate-300 border-borderP';
+      return `<span class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${m}">${esc(st)}</span>`;
+    };
+
+    // AUTHENTICATION HANDLERS
+    window.setAuthMode = (mode) => {
+      S.authMode = mode;
+      const isUp = mode === 'signup';
+      document.getElementById('signup-fields').classList.toggle('hidden', !isUp);
+      document.getElementById('login-identifier-wrap').classList.toggle('hidden', isUp);
+      document.getElementById('auth-tab-login').className = `min-h-[42px] rounded-xl text-xs font-bold transition ${!isUp ? 'bg-violet1 text-white' : 'text-slate-400'}`;
+      document.getElementById('auth-tab-signup').className = `min-h-[42px] rounded-xl text-xs font-bold transition ${isUp ? 'bg-violet1 text-white' : 'text-slate-400'}`;
+      document.getElementById('auth-submit-btn').textContent = isUp ? 'Create Account →' : 'Log In →';
+    };
+
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('auth-submit-btn');
+      const pass = document.getElementById('auth-password').value;
+      if (pass.length < 6) return toast('Password must be at least 6 characters', 'warning');
+
+      btn.disabled = true;
+      btn.textContent = 'Please wait...';
+      try {
+        if (S.authMode === 'signup') {
+          const name = document.getElementById('auth-name').value.trim();
+          const phone = document.getElementById('auth-phone').value.replace(/\D/g, '');
+          const rawEmail = document.getElementById('auth-signup-email').value.trim();
+          if (!name) throw new Error('Please enter your name');
+          if (phone.length !== 10) throw new Error('Enter a valid 10-digit WhatsApp/Phone number');
+          const authEmail = rawEmail && rawEmail.includes('@') ? rawEmail : `${phone}@growwithrocket.app`;
+          const cred = await createUserWithEmailAndPassword(auth, authEmail, pass);
+          await setDoc(doc(db, 'users', cred.user.uid), {
+            uid: cred.user.uid,
+            name,
+            phone,
+            email: authEmail,
+            tokens: 0,
+            totalSpent: 0,
+            totalOrders: 0,
+            role: 'user',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          toast('Account created! Welcome 🚀', 'success');
+        } else {
+          const ident = document.getElementById('auth-identifier').value.trim();
+          if (!ident) throw new Error('Enter your Email or 10-digit Phone Number');
+          let authEmail = ident;
+          if (!ident.includes('@')) {
+            const digits = ident.replace(/\D/g, '');
+            if (digits.length !== 10) throw new Error('Enter a valid Email or 10-digit Phone Number');
+            authEmail = `${digits}@growwithrocket.app`;
+          }
+          await signInWithEmailAndPassword(auth, authEmail, pass);
+          toast('Logged in!', 'success');
+        }
+      } catch (err) {
+        showSetupAlert(err);
+        toast(err.message.replace('Firebase: ', ''), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = S.authMode === 'signup' ? 'Create Account →' : 'Log In →';
+      }
+    };
+
+    window.doLogout = async () => {
+      await signOut(auth);
+      closeDrawer();
+      toast('Logged out', 'info');
+    };
+
+    // FIRESTORE SUBSCRIPTIONS
+    const clearUnsubs = () => { S.unsubs.forEach(u => u && u()); S.unsubs = []; };
+
+    function subscribeApp() {
+      clearUnsubs();
+
+      // Settings
+      S.unsubs.push(onSnapshot(doc(db, 'settings', 'app'), (snap) => {
+        if (snap.exists()) {
+          S.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+          applySettingsUI();
+        }
+      }, showSetupAlert));
+
+      // Services (falls back cleanly to DEFAULT_SERVICES if empty)
+      S.unsubs.push(onSnapshot(collection(db, 'services'), (snap) => {
+        if (!snap.empty) {
+          S.services = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+        } else {
+          S.services = [...DEFAULT_SERVICES];
+        }
+        renderOrderSelectors();
+        renderPriceChart();
+        renderAdminServices();
+      }, showSetupAlert));
+
+      // Current User profile
+      if (S.user) {
+        S.unsubs.push(onSnapshot(doc(db, 'users', S.user.uid), (snap) => {
+          if (snap.exists()) {
+            S.profile = snap.data();
+          } else {
+            S.profile = { uid: S.user.uid, name: 'Rocket User', phone: '', email: S.user.email || '', tokens: 0, totalSpent: 0, totalOrders: 0 };
+          }
+          renderDashboard();
+          updateOrderPreview();
+        }, showSetupAlert));
+      }
+
+      // Orders
+      S.unsubs.push(onSnapshot(collection(db, 'orders'), (snap) => {
+        S.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        renderUserOrders();
+        renderAdminOverview();
+        renderAdminOrders();
+      }, showSetupAlert));
+
+      // Token Requests
+      S.unsubs.push(onSnapshot(collection(db, 'tokenRequests'), (snap) => {
+        S.requests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        renderUserRequests();
+        renderAdminOverview();
+        renderAdminRequests();
+      }, showSetupAlert));
+
+      // Notifications
+      S.unsubs.push(onSnapshot(collection(db, 'notifications'), (snap) => {
+        S.notifs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        S.unreadNotifs = S.notifs.length;
+        const badge = document.getElementById('hdr-notif-badge');
+        badge.textContent = S.unreadNotifs;
+        badge.classList.toggle('hidden', S.unreadNotifs === 0);
+        renderNotifsSheet();
+      }, showSetupAlert));
+
+      // Users list (used in Admin panel)
+      S.unsubs.push(onSnapshot(collection(db, 'users'), (snap) => {
+        S.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAdminOverview();
+        renderAdminUsers();
+      }, () => {}));
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById('boot-screen').classList.add('hidden');
+      if (user) {
+        S.user = user;
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('flex');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('flex');
+        document.getElementById('admin-signed-email').textContent = user.email || 'Signed in';
+        subscribeApp();
+        applySettingsUI();
+        renderOrderSelectors();
+        renderPriceChart();
+        renderUpiQR();
+        if (location.hash === '#admin') openAdminPinModal();
+      } else {
+        S.user = null;
+        clearUnsubs();
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('admin-shell').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('auth-screen').classList.add('flex');
+        renderWaLists();
+      }
+    });
+
+    // UI RENDERERS
+    function applySettingsUI() {
+      const st = S.settings;
+      document.getElementById('hdr-brand').textContent = st.brandName;
+      document.getElementById('dash-rate-label').textContent = st.tokenRateLabel;
+      document.getElementById('buy-rate-text').textContent = st.tokenRateLabel;
+      document.getElementById('announcement-text').textContent = st.announcement;
+      document.getElementById('upi-id-text').textContent = st.upiId;
+      renderWaLists();
+      renderUpiQR();
+    }
+
+    function renderWaLists() {
+      const nums = S.settings.whatsappNumbers || ["9365583548", "9957319686", "6901437800"];
+      const opts = nums.map((n, i) => `<option value="${esc(n)}">📲 Support #${i + 1} (${esc(n)})</option>`).join('');
+      const s1 = document.getElementById('order-confirm-wa-select');
+      const s2 = document.getElementById('token-confirm-wa-select');
+      if (s1) s1.innerHTML = opts;
+      if (s2) s2.innerHTML = opts;
+
+      const cards = nums.map((n, i) => `
+        <div class="flex items-center justify-between rounded-2xl border border-borderP bg-surface2 p-3">
+          <div>
+            <p class="text-xs font-bold text-white">Support #${i + 1}</p>
+            <p class="font-mono text-[11px] text-slate-400">+91 ${esc(n)}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="copyVal('${esc(n)}')" class="min-h-[40px] rounded-xl bg-surface px-3 text-[11px] font-bold text-slate-200 border border-borderP">Copy</button>
+            <button onclick="waChat('${esc(n)}', 'Hi ${esc(S.settings.brandName)}! I need support.')" class="min-h-[40px] rounded-xl bg-wa px-3.5 text-[11px] font-extrabold text-bg">Chat</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('wa-sheet-list').innerHTML = cards;
+      document.getElementById('support-page-list').innerHTML = cards;
+    }
+
+    function renderDashboard() {
+      const p = S.profile || {};
+      document.getElementById('hdr-tokens').textContent = p.tokens ?? 0;
+      document.getElementById('dash-name').textContent = p.name || 'Rocket User';
+      document.getElementById('dash-tokens').textContent = p.tokens ?? 0;
+      document.getElementById('dash-spent').textContent = p.totalSpent ?? 0;
+      document.getElementById('dash-orders').textContent = p.totalOrders ?? 0;
+    }
+
+    window.onCategoryChange = () => renderOrderSelectors();
+
+    window.renderOrderSelectors = () => {
+      const q = (document.getElementById('order-search')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('order-category').value;
+      const sel = document.getElementById('order-service');
+      const prevVal = sel.value;
+
+      let list = S.services.filter(s => s.active !== false);
+      if (cat !== 'all') list = list.filter(s => s.category === cat);
+      if (q) list = list.filter(s => s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+
+      if (!list.length) {
+        sel.innerHTML = `<option value="">No matching packages</option>`;
+        return updateOrderPreview();
+      }
+      sel.innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.priceTokens)} Tokens (₹${esc(s.priceTokens)})</option>`).join('');
+      if (list.some(s => s.id === prevVal)) sel.value = prevVal;
+      updateOrderPreview();
+    };
+
+    window.updateOrderPreview = () => {
+      const id = document.getElementById('order-service').value;
+      const svc = S.services.find(s => s.id === id);
+      if (!svc) return;
+      document.getElementById('svc-speed').textContent = svc.speed || 'Fast';
+      document.getElementById('svc-refill').textContent = svc.refill || 'No Refill';
+      document.getElementById('svc-start').textContent = svc.startTime || '0–15 Mins';
+      document.getElementById('svc-quality').textContent = svc.quality || 'High Quality';
+      document.getElementById('svc-avg').textContent = svc.avgTime || '15–45 mins';
+      document.getElementById('order-qty').value = svc.quantity || 0;
+
+      const price = Number(svc.priceTokens || 0);
+      const bal = Number(S.profile?.tokens || 0);
+      const rem = bal - price;
+      document.getElementById('order-charge').textContent = `${price} Tokens (₹${price})`;
+      const remEl = document.getElementById('order-remaining');
+      const insuff = document.getElementById('order-insufficient-link');
+      if (rem < 0) {
+        remEl.textContent = `Insufficient (Short by ${Math.abs(rem)})`;
+        remEl.className = 'font-bold text-rose-400';
+        insuff.classList.remove('hidden');
+      } else {
+        remEl.textContent = `${rem} Tokens`;
+        remEl.className = 'font-bold text-emeraldAccent';
+        insuff.classList.add('hidden');
+      }
+    };
+
+    // SUBMIT ORDER (ATOMIC TRANSACTION)
+    window.submitOrder = async () => {
+      const svcId = document.getElementById('order-service').value;
+      const svc = S.services.find(s => s.id === svcId);
+      const link = document.getElementById('order-link').value.trim();
+      if (!svc) return toast('Select a package first', 'warning');
+      if (!link || link.length < 3) return toast('Enter a valid Instagram link', 'warning');
+
+      const btn = document.getElementById('order-submit-btn');
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      try {
+        const orderId = genId('GWR');
+        const userRef = doc(db, 'users', S.user.uid);
+        let remaining = 0;
+
+        await runTransaction(db, async (tx) => {
+          const uSnap = await tx.get(userRef);
+          if (!uSnap.exists()) throw new Error('User wallet not found.');
+          const bal = Number(uSnap.data().tokens || 0);
+          const cost = Number(svc.priceTokens || 0);
+          if (bal < cost) throw new Error('INSUFFICIENT');
+          remaining = bal - cost;
+          tx.update(userRef, {
+            tokens: remaining,
+            totalSpent: Number(uSnap.data().totalSpent || 0) + cost,
+            totalOrders: Number(uSnap.data().totalOrders || 0) + 1,
+            updatedAt: serverTimestamp()
+          });
+          tx.set(doc(db, 'orders', orderId), {
+            id: orderId,
+            userId: S.user.uid,
+            userName: uSnap.data().name || 'User',
+            userPhone: uSnap.data().phone || '',
+            userEmail: uSnap.data().email || '',
+            serviceId: svc.id,
+            category: svc.category,
+            serviceName: svc.name,
+            link,
+            quantity: Number(svc.quantity || 0),
+            priceTokens: cost,
+            status: 'Pending',
+            note: '',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        });
+
+        document.getElementById('order-link').value = '';
+        document.getElementById('order-confirm-body').innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">Order ID</span><span class="font-mono font-bold text-emerald-300">#${esc(orderId)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Service</span><span class="font-bold text-white">${esc(svc.name)}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Link</span><span class="truncate text-violet-200">${esc(link)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Quantity</span><span class="font-bold text-white">${esc(svc.quantity)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Charge</span><span class="font-bold text-white">${esc(svc.priceTokens)} Tokens (₹${esc(svc.priceTokens)})</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Remaining</span><span class="font-bold text-emeraldAccent">${remaining} Tokens</span></div>
+        `;
+        const waMsg = `🚀 *NEW ORDER — ${S.settings.brandName}*\n\n🆔 Order ID: #${orderId}\n👤 Name: ${S.profile?.name || 'User'}\n📞 Phone: ${S.profile?.phone || 'N/A'}\n📦 Service: ${svc.name} (${svc.quantity})\n🔗 Link: ${link}\n🪙 Charge: ${svc.priceTokens} Tokens (₹${svc.priceTokens})`;
+        document.getElementById('order-confirm-wa-btn').onclick = () => {
+          openWa(document.getElementById('order-confirm-wa-select').value, waMsg);
+        };
+        const card = document.getElementById('order-confirm-card');
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast(`Order #${orderId} placed!`, 'success');
+      } catch (err) {
+        if (err.message === 'INSUFFICIENT') toast('Insufficient tokens! Buy tokens first.', 'error');
+        else { showSetupAlert(err); toast(err.message, 'error'); }
+      } finally {
+        btn.disabled = false; btn.textContent = 'Submit →';
+      }
+    };
+
+    // DYNAMIC UPI QR CODE
+    window.setTokenAmt = (a) => { document.getElementById('pay-amount').value = a; renderUpiQR(); };
+    window.renderUpiQR = () => {
+      const amt = Math.max(1, Number(document.getElementById('pay-amount')?.value || 100));
+      document.getElementById('pay-tokens-preview').textContent = amt;
+      document.getElementById('upi-amt-btn').textContent = amt;
+      const uri = `upi://pay?pa=${encodeURIComponent(S.settings.upiId)}&pn=${encodeURIComponent(S.settings.upiName)}&am=${amt}&cu=INR&tn=GrowWithRocket`;
+      document.getElementById('upi-app-link').href = uri;
+
+      const box = document.getElementById('upi-qr-box');
+      const fb = document.getElementById('upi-qr-fallback');
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        fb.classList.add('hidden');
+        S.qrInstance = new QRCode(box, { text: uri, width: 184, height: 184, colorDark: "#0b0c15", colorLight: "#ffffff" });
+      } else {
+        fb.classList.remove('hidden');
+      }
+    };
+
+    window.copyUpi = () => copyTxt(S.settings.upiId, `Copied ${S.settings.upiId}`);
+
+    // SUBMIT TOKEN REQUEST
+    window.submitTokenRequest = async () => {
+      const amt = Number(document.getElementById('pay-amount').value || 0);
+      const utr = document.getElementById('pay-utr').value.trim();
+      const note = document.getElementById('pay-note').value.trim();
+      if (amt < 1) return toast('Enter valid amount', 'warning');
+      if (utr.length < 6) return toast('Enter valid UTR / Transaction ID', 'warning');
+
+      const btn = document.getElementById('pay-submit-btn');
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      try {
+        const reqId = genId('PAY');
+        await setDoc(doc(db, 'tokenRequests', reqId), {
+          id: reqId,
+          userId: S.user.uid,
+          userName: S.profile?.name || 'User',
+          userPhone: S.profile?.phone || '',
+          userEmail: S.profile?.email || '',
+          amount: amt,
+          tokens: amt,
+          utr,
+          note,
+          status: 'Pending',
+          createdAt: serverTimestamp(),
+          reviewedAt: null
+        });
+
+        document.getElementById('pay-utr').value = '';
+        document.getElementById('pay-note').value = '';
+        document.getElementById('token-confirm-body').innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">Request ID</span><span class="font-mono font-bold text-emerald-300">#${esc(reqId)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Amount</span><span class="font-bold text-white">₹${amt} (🪙 ${amt} Tokens)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">UTR</span><span class="font-mono text-violet-200">${esc(utr)}</span></div>
+        `;
+        const waMsg = `🪙 *TOKEN REQUEST — ${S.settings.brandName}*\n\n🆔 Request ID: #${reqId}\n👤 Name: ${S.profile?.name || 'User'}\n📞 Phone: ${S.profile?.phone || 'N/A'}\n💰 Amount: ₹${amt}\n🪙 Tokens: ${amt}\n🔢 UTR: ${utr}\n\nPlease verify & approve!`;
+        document.getElementById('token-confirm-wa-btn').onclick = () => {
+          openWa(document.getElementById('token-confirm-wa-select').value, waMsg);
+        };
+        const card = document.getElementById('token-confirm-card');
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast(`Request #${reqId} submitted!`, 'success');
+      } catch (err) {
+        showSetupAlert(err);
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Submit UTR Request';
+      }
+    };
+
+    // USER LISTS
+    window.setUserOrderFilter = (f) => {
+      S.uOrderFilter = f;
+      document.querySelectorAll('.uo-filter').forEach(b => {
+        const a = b.dataset.f === f;
+        b.className = `uo-filter min-h-[38px] shrink-0 rounded-full px-3.5 text-[11px] font-bold ${a ? 'bg-violet1 text-white' : 'bg-surface text-slate-300 border border-borderP'}`;
+      });
+      renderUserOrders();
+    };
+
+    function renderUserOrders() {
+      const box = document.getElementById('user-orders-list');
+      let list = S.orders.filter(o => o.userId === S.user?.uid);
+      if (S.uOrderFilter !== 'All') list = list.filter(o => o.status === S.uOrderFilter);
+      if (!list.length) {
+        box.innerHTML = `<div class="card rounded-3xl p-6 text-center text-xs text-slate-400">No orders found.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div class="card rounded-2xl p-3.5 text-xs space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono font-bold text-violet-300">#${esc(o.id)}</span>${badgeHtml(o.status)}</div>
+          <div class="flex justify-between"><span class="font-extrabold text-white">${esc(o.serviceName)}</span><span class="font-bold text-emeraldAccent">🪙 ${esc(o.priceTokens)}</span></div>
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-inputBg px-3 py-1.5">
+            <span class="truncate text-slate-300">${esc(o.link)}</span>
+            <button onclick="copyVal('${esc(o.link)}')" class="shrink-0 font-bold text-violet-400">Copy</button>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] text-slate-500">${fmtDate(o.createdAt)}</span>
+            <button onclick="waChat('${esc(S.settings.whatsappNumbers[0])}', 'Hi, Order #${esc(o.id)} (${esc(o.serviceName)}) status: ${esc(o.status)}')" class="rounded-lg bg-wa/20 px-2.5 py-1.5 text-[10px] font-bold text-wa">📲 WhatsApp Support</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderUserRequests() {
+      const box = document.getElementById('user-requests-list');
+      const list = S.requests.filter(r => r.userId === S.user?.uid);
+      if (!list.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400">No requests yet.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(r => `
+        <div class="rounded-2xl border border-borderP bg-surface2 p-3 text-xs space-y-1">
+          <div class="flex justify-between"><span class="font-mono font-bold text-white">#${esc(r.id)}</span>${badgeHtml(r.status)}</div>
+          <div class="flex justify-between"><span class="text-slate-300">₹${esc(r.amount)} → <strong class="text-emeraldAccent">🪙 ${esc(r.tokens)}</strong></span><span class="font-mono text-[10px] text-slate-400">UTR: ${esc(r.utr)}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function renderPriceChart() {
+      const box = document.getElementById('price-chart-container');
+      const cats = ['views', 'likes', 'reposts', 'followers', 'comments'];
+      box.innerHTML = cats.map(c => {
+        const items = S.services.filter(s => s.active !== false && s.category === c);
+        if (!items.length) return '';
+        return `
+          <div class="card overflow-hidden rounded-3xl">
+            <div class="border-b border-borderP bg-surface2 px-4 py-2.5 font-display text-sm font-extrabold text-white">${CAT_LABELS[c] || esc(c)}</div>
+            <div class="divide-y divide-borderP">
+              ${items.map(s => `
+                <div class="flex items-center justify-between px-4 py-2.5">
+                  <div>
+                    <p class="text-xs font-bold text-white">${esc(s.name)}</p>
+                    <p class="text-[10px] text-slate-400">${esc(s.speed)} • ${esc(s.refill)}</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-display text-sm font-extrabold text-emeraldAccent">₹${esc(s.priceTokens)}</span>
+                    <button onclick="quickOrder('${esc(s.id)}')" class="min-h-[36px] rounded-xl bg-violet1 px-3 text-[11px] font-bold text-white">Order</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
+        `;
+      }).join('');
+    }
 
-          <!-- Instagram Link Input -->
-          <div class="mb-3">
-            <label for="order-link-input" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Instagram Link or @Username</label>
-            <input id="order-link-input" type="text" placeholder="https://instagram.com/reel/... or @username" class="input-dark w-full rounded-2xl px-3.5 py-3 text-xs" />
+    function renderNotifsSheet() {
+      const box = document.getElementById('notif-sheet-list');
+      if (!S.notifs.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400">No announcements yet.</p>`;
+        return;
+      }
+      box.innerHTML = S.notifs.map(n => `
+        <div class="rounded-2xl border border-borderP bg-surface2 p-3 text-xs">
+          <p class="font-bold text-white">${esc(n.title)}</p>
+          <p class="mt-1 text-slate-300">${esc(n.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ADMIN PANEL ====================
+    window.openAdminPinModal = () => { document.getElementById('admin-pin-input').value = ''; document.getElementById('admin-pin-modal').classList.remove('hidden'); };
+    window.openAdminPinFromAuth = () => toast('Please log in first, then open Admin Panel', 'info');
+
+    window.checkAdminPin = () => {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === String(S.settings.adminPin || '2580')) {
+        closeModal('admin-pin-modal');
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('admin-shell').classList.remove('hidden');
+        document.getElementById('admin-shell').classList.add('flex');
+        switchAdminTab('overview');
+        loadSettingsInputs();
+      } else {
+        toast('Wrong Admin PIN!', 'error');
+      }
+    };
+
+    window.exitAdmin = () => {
+      document.getElementById('admin-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+    };
+
+    window.switchAdminTab = (t) => {
+      ['overview', 'requests', 'orders', 'services', 'users', 'notifs', 'settings'].forEach(k => {
+        document.getElementById(`at-${k}`).classList.toggle('hidden', k !== t);
+      });
+      document.querySelectorAll('.at-btn').forEach(b => {
+        const a = b.dataset.at === t;
+        b.className = `at-btn min-h-[40px] shrink-0 rounded-xl px-3.5 text-xs font-bold ${a ? 'bg-violet1 text-white' : 'bg-surface text-slate-300 border border-borderP'}`;
+      });
+      if (t === 'overview') renderAdminOverview();
+      if (t === 'requests') renderAdminRequests();
+      if (t === 'orders') renderAdminOrders();
+      if (t === 'services') renderAdminServices();
+      if (t === 'users') renderAdminUsers();
+    };
+
+    function renderAdminOverview() {
+      const rev = S.requests.filter(r => r.status === 'Approved').reduce((a, r) => a + Number(r.amount || 0), 0);
+      const pPay = S.requests.filter(r => r.status === 'Pending').length;
+      const pOrd = S.orders.filter(o => o.status === 'Pending').length;
+      const comp = S.orders.filter(o => o.status === 'Completed').length;
+      document.getElementById('kpi-rev').textContent = `₹${rev}`;
+      document.getElementById('kpi-ppay').textContent = pPay;
+      document.getElementById('kpi-pord').textContent = pOrd;
+      document.getElementById('kpi-comp').textContent = comp;
+      document.getElementById('kpi-users').textContent = S.users.length;
+      document.getElementById('adm-cnt-pay').textContent = pPay;
+      document.getElementById('adm-cnt-ord').textContent = pOrd;
+
+      const cats = ['views', 'likes', 'reposts', 'followers'];
+      const maxR = Math.max(1, ...cats.map(c => S.orders.filter(o => o.category === c && o.status !== 'Cancelled').reduce((s, o) => s + Number(o.priceTokens || 0), 0)));
+      document.getElementById('adm-cat-chart').innerHTML = cats.map(c => {
+        const list = S.orders.filter(o => o.category === c && o.status !== 'Cancelled');
+        const r = list.reduce((s, o) => s + Number(o.priceTokens || 0), 0);
+        const pct = Math.round((r / maxR) * 100);
+        return `
+          <div>
+            <div class="mb-1 flex justify-between text-xs"><span class="font-bold text-white">${CAT_LABELS[c]}</span><span class="text-slate-300">${list.length} orders • ₹${r}</span></div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface2"><div class="h-full rounded-full bg-gradient-to-r from-violet1 to-violet2" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    window.setAdmPayFilter = (f) => {
+      S.admPayFilter = f;
+      document.querySelectorAll('.ap-btn').forEach(b => {
+        const a = b.dataset.ap === f;
+        b.className = `ap-btn min-h-[38px] rounded-full px-3.5 text-xs font-bold ${a ? 'bg-amber-500 text-bg' : 'bg-surface text-slate-300 border border-borderP'}`;
+      });
+      renderAdminRequests();
+    };
+
+    window.renderAdminRequests = () => {
+      const list = S.requests.filter(r => r.status === S.admPayFilter);
+      document.getElementById('adm-requests-list').innerHTML = list.map(r => `
+        <div class="card rounded-2xl p-3.5 text-xs space-y-2">
+          <div class="flex justify-between"><span class="font-mono font-bold text-violet-300">#${esc(r.id)}</span>${badgeHtml(r.status)}</div>
+          <div class="flex justify-between">
+            <div><p class="font-bold text-white">${esc(r.userName)}</p><p class="text-[10px] text-slate-400">${esc(r.userPhone || r.userEmail)}</p></div>
+            <div class="text-right"><p class="text-sm font-extrabold text-emeraldAccent">₹${esc(r.amount)}</p><p class="text-[10px] text-slate-300">🪙 ${esc(r.tokens)}</p></div>
           </div>
+          <div class="flex items-center justify-between rounded-xl bg-inputBg px-3 py-1.5"><span class="font-mono text-amber-200">UTR: ${esc(r.utr)}</span><button onclick="copyVal('${esc(r.utr)}')" class="font-bold text-violet-400">Copy</button></div>
+          ${r.status === 'Pending' ? `
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="approveReq('${esc(r.id)}')" class="min-h-[42px] rounded-xl bg-emeraldAccent font-extrabold text-bg">Approve (+${esc(r.tokens)})</button>
+              <button onclick="rejectReq('${esc(r.id)}')" class="min-h-[42px] rounded-xl bg-rose-500/20 font-bold text-rose-300">Reject</button>
+            </div>` : ''}
+          ${r.userPhone ? `<button onclick="waChat('${esc(r.userPhone)}', 'Hi ${esc(r.userName)}, your token request #${esc(r.id)} is ${esc(r.status)}.')" class="min-h-[38px] w-full rounded-xl bg-wa/20 font-bold text-wa">💬 WhatsApp User</button>` : ''}
+        </div>
+      `).join('') || `<p class="text-xs text-slate-400">No ${S.admPayFilter.toLowerCase()} requests.</p>`;
+    };
 
-          <!-- Subtle Warning Note -->
-          <div class="mb-3 flex items-center gap-2 rounded-xl border border-violet-500/20 bg-violetBrand/10 px-3 py-2 text-[11px] text-violet-200">
-            <span>⚠️</span>
-            <span>Read the service description before placing your order.</span>
+    window.approveReq = async (id) => {
+      try {
+        const reqRef = doc(db, 'tokenRequests', id);
+        await runTransaction(db, async (tx) => {
+          const rSnap = await tx.get(reqRef);
+          if (!rSnap.exists() || rSnap.data().status !== 'Pending') return;
+          const r = rSnap.data();
+          const uRef = doc(db, 'users', r.userId);
+          const uSnap = await tx.get(uRef);
+          if (!uSnap.exists()) throw new Error('User not found');
+          tx.update(uRef, { tokens: Number(uSnap.data().tokens || 0) + Number(r.tokens || 0), updatedAt: serverTimestamp() });
+          tx.update(reqRef, { status: 'Approved', reviewedAt: serverTimestamp() });
+        });
+        toast('Approved & tokens added!', 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.rejectReq = async (id) => {
+      try {
+        await updateDoc(doc(db, 'tokenRequests', id), { status: 'Rejected', reviewedAt: serverTimestamp() });
+        toast('Request rejected', 'warning');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.setAdmOrdFilter = (f) => {
+      S.admOrdFilter = f;
+      document.querySelectorAll('.ao-btn').forEach(b => {
+        const a = b.dataset.ao === f;
+        b.className = `ao-btn min-h-[38px] rounded-full px-3.5 text-xs font-bold ${a ? 'bg-violet1 text-white' : 'bg-surface text-slate-300 border border-borderP'}`;
+      });
+      renderAdminOrders();
+    };
+
+    window.renderAdminOrders = () => {
+      const q = (document.getElementById('adm-ord-search')?.value || '').toLowerCase();
+      let list = S.orders.filter(o => o.status === S.admOrdFilter);
+      if (q) list = list.filter(o => o.id.toLowerCase().includes(q) || (o.link || '').toLowerCase().includes(q) || (o.userName || '').toLowerCase().includes(q));
+      document.getElementById('adm-orders-list').innerHTML = list.map(o => `
+        <div class="card rounded-2xl p-3.5 text-xs space-y-2">
+          <div class="flex justify-between"><span class="font-mono font-bold text-violet-300">#${esc(o.id)}</span>${badgeHtml(o.status)}</div>
+          <div class="flex justify-between"><span class="font-extrabold text-white">${esc(o.serviceName)}</span><span class="font-bold text-emeraldAccent">🪙 ${esc(o.priceTokens)}</span></div>
+          <p class="text-[10px] text-slate-400">${esc(o.userName)} • ${esc(o.userPhone || o.userEmail)}</p>
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-inputBg px-3 py-1.5"><span class="truncate text-slate-200">${esc(o.link)}</span><button onclick="copyVal('${esc(o.link)}')" class="shrink-0 font-bold text-violet-400">Copy Link</button></div>
+          <div class="flex flex-wrap gap-1.5">
+            ${o.status === 'Pending' ? `<button onclick="setOrdStatus('${esc(o.id)}', 'In Progress')" class="min-h-[38px] rounded-xl bg-sky-500/20 px-3 font-bold text-sky-300">In Progress</button>` : ''}
+            ${o.status !== 'Completed' && o.status !== 'Cancelled' ? `<button onclick="setOrdStatus('${esc(o.id)}', 'Completed')" class="min-h-[38px] rounded-xl bg-emeraldAccent px-3 font-extrabold text-bg">Completed</button>` : ''}
+            ${o.status !== 'Cancelled' && o.status !== 'Completed' ? `<button onclick="refundOrder('${esc(o.id)}')" class="min-h-[38px] rounded-xl bg-rose-500/20 px-3 font-bold text-rose-300">Cancel & Refund</button>` : ''}
+            ${o.userPhone ? `<button onclick="waChat('${esc(o.userPhone)}', 'Hi ${esc(o.userName)}, Order #${esc(o.id)} is now ${esc(o.status)}.')" class="min-h-[38px] rounded-xl bg-wa/20 px-3 font-bold text-wa">💬 WA</button>` : ''}
           </div>
+        </div>
+      `).join('') || `<p class="text-xs text-slate-400">No ${S.admOrdFilter.toLowerCase()} orders.</p>`;
+    };
 
-          <!-- Deep Purple Charge Box -->
-          <div class="mb-3 rounded-2xl border border-violet-400/30 bg-gradient-to-r from-[#241B52] to-[#1D1640] p-3.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-violet-200">Charge</span>
-              <span id="charge-display" class="font-display text-xl font-extrabold text-white">🪙 0 <span class="text-xs font-semibold text-violet-300">(₹0)</span></span>
-            </div
+    window.setOrdStatus = async (id, status) => {
+      try {
+        await updateDoc(doc(db, 'orders', id), { status, updatedAt: serverTimestamp() });
+        toast(`Marked ${status}`, 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.refundOrder = async (id) => {
+      try {
+        const ordRef = doc(db, 'orders', id);
+        await runTransaction(db, async (tx) => {
+          const oSnap = await tx.get(ordRef);
+          if (!oSnap.exists() || oSnap.data().status === 'Cancelled') return;
+          const o = oSnap.data();
+          const uRef = doc(db, 'users', o.userId);
+          const uSnap = await tx.get(uRef);
+          if (uSnap.exists()) {
+            tx.update(uRef, { tokens: Number(uSnap.data().tokens || 0) + Number(o.priceTokens || 0), updatedAt: serverTimestamp() });
+          }
+          tx.update(ordRef, { status: 'Cancelled', updatedAt: serverTimestamp() });
+        });
+        toast('Order cancelled & refunded!', 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.seedDefaultServices = async () => {
+      try {
+        for (const s of DEFAULT_SERVICES) {
+          await setDoc(doc(db, 'services', s.id), s);
+        }
+        await setDoc(doc(db, 'settings', 'app'), { ...S.settings, updatedAt: serverTimestamp() }, { merge: true });
+        toast('All 21 default packages loaded to Firestore!', 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.renderAdminServices = () => {
+      document.getElementById('adm-services-list').innerHTML = S.services.map(s => `
+        <div class="card rounded-2xl p-3.5 text-xs space-y-2 ${s.active === false ? 'opacity-50' : ''}">
+          <div class="flex justify-between">
+            <div><p class="text-[10px] uppercase text-violet-300">${esc(s.category)}</p><p class="font-extrabold text-white">${esc(s.name)}</p></div>
+            <span class="font-display text-base font-extrabold text-emeraldAccent">₹${esc(s.priceTokens)}</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openSvcModal('${esc(s.id)}')" class="min-h-[38px] flex-1 rounded-xl bg-surface2 font-bold text-white border border-borderP">Edit</button>
+            <button onclick="toggleSvc('${esc(s.id)}', ${s.active === false})" class="min-h-[38px] rounded-xl px-3 font-bold ${s.active !== false ? 'bg-emeraldAccent/20 text-emerald-300' : 'bg-surface2 text-slate-400'}">${s.active !== false ? 'ON' : 'OFF'}</button>
+            <button onclick="delSvc('${esc(s.id)}')" class="min-h-[38px] rounded-xl bg-rose-500/20 px-3 font-bold text-rose-300">🗑</button>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    window.openSvcModal = (id) => {
+      const s = id ? S.services.find(x => x.id === id) : null;
+      document.getElementById('m-svc-id').value = s?.id || '';
+      document.getElementById('m-svc-cat').value = s?.category || 'views';
+      document.getElementById('m-svc-name').value = s?.name || '';
+      document.getElementById('m-svc-qty').value = s?.quantity || '';
+      document.getElementById('m-svc-price').value = s?.priceTokens || '';
+      document.getElementById('m-svc-speed').value = s?.speed || 'Fast';
+      document.getElementById('m-svc-refill').value = s?.refill || 'No Refill';
+      document.getElementById('m-svc-start').value = s?.startTime || '0–15 Mins';
+      document.getElementById('m-svc-avg').value = s?.avgTime || '15–45 mins';
+      document.getElementById('m-svc-qual').value = s?.quality || 'High Quality';
+      document.getElementById('m-svc-desc').value = s?.description || '';
+      document.getElementById('m-svc-active').checked = s ? s.active !== false : true;
+      document.getElementById('svc-modal').classList.remove('hidden');
+    };
+
+    window.saveSvcModal = async () => {
+      const id = document.getElementById('m-svc-id').value || `svc_${Date.now()}`;
+      const data = {
+        id,
+        category: document.getElementById('m-svc-cat').value,
+        name: document.getElementById('m-svc-name').value.trim(),
+        quantity: Number(document.getElementById('m-svc-qty').value || 0),
+        priceTokens: Number(document.getElementById('m-svc-price').value || 0),
+        speed: document.getElementById('m-svc-speed').value.trim(),
+        refill: document.getElementById('m-svc-refill').value.trim(),
+        startTime: document.getElementById('m-svc-start').value.trim(),
+        avgTime: document.getElementById('m-svc-avg').value.trim(),
+        quality: document.getElementById('m-svc-qual').value.trim(),
+        description: document.getElementById('m-svc-desc').value.trim(),
+        active: document.getElementById('m-svc-active').checked,
+        sortOrder: 99
+      };
+      if (!data.name || data.priceTokens < 1) return toast('Enter name and price', 'warning');
+      try {
+        await setDoc(doc(db, 'services', id), data, { merge: true });
+        closeModal('svc-modal');
+        toast('Service saved!', 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.toggleSvc = async (id, active) => {
+      await updateDoc(doc(db, 'services', id), { active });
+      toast('Updated!', 'info');
+    };
+    window.delSvc = async (id) => {
+      await deleteDoc(doc(db, 'services', id));
+      toast('Deleted', 'warning');
+    };
+
+    window.renderAdminUsers = () => {
+      const q = (document.getElementById('adm-user-search')?.value || '').toLowerCase();
+      let list = S.users;
+      if (q) list = list.filter(u => (u.name || '').toLowerCase().includes(q) || (u.phone || '').includes(q) || (u.email || '').toLowerCase().includes(q));
+      document.getElementById('adm-users-list').innerHTML = list.map(u => `
+        <div class="card rounded-2xl p-3.5 text-xs space-y-2">
+          <div class="flex justify-between">
+            <div><p class="font-bold text-white">${esc(u.name || 'User')}</p><p class="text-[10px] text-slate-400">${esc(u.phone || u.email)}</p></div>
+            <span class="font-display text-sm font-extrabold text-emeraldAccent">🪙 ${esc(u.tokens || 0)}</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openAdj('${esc(u.id)}', '${esc(u.name || 'User')}')" class="min-h-[38px] flex-1 rounded-xl bg-violet1 font-bold text-white">± Tokens</button>
+            ${u.phone ? `<button onclick="waChat('${esc(u.phone)}', 'Hi ${esc(u.name || 'User')}!')" class="min-h-[38px] rounded-xl bg-wa/20 px-3 font-bold text-wa">WA</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    };
+
+    window.openAdj = (uid, name) => {
+      document.getElementById('adj-uid').value = uid;
+      document.getElementById('adj-name').textContent = name;
+      document.getElementById('adj-amt').value = '';
+      document.getElementById('adj-modal').classList.remove('hidden');
+    };
+    window.confirmAdjTokens = async () => {
+      const uid = document.getElementById('adj-uid').value;
+      const amt = Number(document.getElementById('adj-amt').value || 0);
+      if (!amt) return toast('Enter non-zero tokens', 'warning');
+      try {
+        const uRef = doc(db, 'users', uid);
+        await runTransaction(db, async (tx) => {
+          const s = await tx.get(uRef);
+          if (!s.exists()) return;
+          tx.update(uRef, { tokens: Math.max(0, Number(s.data().tokens || 0) + amt), updatedAt: serverTimestamp() });
+        });
+        closeModal('adj-modal');
+        toast('Wallet updated!', 'success');
+      } catch (e) { showSetupAlert(e); toast(e.message, 'error'); }
+    };
+
+    window.saveAnnouncement = async () => {
+      await setDoc(doc(db, 'settings', 'app'), { announcement: document.getElementById('adm-ann-text').value.trim(), updatedAt: serverTimestamp() }, { merge: true });
+      toast('Banner updated!', 'success');
+    };
+    window.pushNotif = async () => {
+      const title = document.getElementById('adm-notif-title').value.trim();
+      const message = document.getElementById('adm-notif-msg').value.trim();
+      if (!title || !message) return toast('Enter title & message', 'warning');
+      await addDoc(collection(db, 'notifications'), { title, message, type: 'info', createdAt: serverTimestamp() });
+      document.getElementById('adm-notif-title').value = '';
+      document.getElementById('adm-notif-msg').value = '';
+      toast('Notification sent!', 'success');
+    };
+
+    function loadSettingsInputs() {
+      const st = S.settings;
+      document.getElementById('adm-ann-text').value = st.announcement || '';
+      document.getElementById('s-brand').value = st.brandName || '';
+      document.getElementById('s-rate').value = st.tokenRateLabel || '';
+      document.getElementById('s-upi').value = st.upiId || '';
+      document.getElementById('s-upiname').value = st.upiName || '';
+      document.getElementById('s-wa1').value = st.whatsappNumbers?.[0] || '';
+      document.getElementById('s-wa2').value = st.whatsappNumbers?.[1] || '';
+      document.getElementById('s-wa3').value = st.whatsappNumbers?.[2] || '';
+      document.getElementById('s-pin').value = st.adminPin || '2580';
+    }
+
+    window.saveSettings = async () => {
+      const data = {
+        brandName: document.getElementById('s-brand').value.trim() || 'GROWWITHROCKET',
+        tokenRateLabel: document.getElementById('s-rate').value.trim() || '1 Token = ₹1',
+        upiId: document.getElementById('s-upi').value.trim(),
+        upiName: document.getElementById('s-upiname').value.trim(),
+        whatsappNumbers: [
+          document.getElementById('s-wa1').value.trim(),
+          document.getElementById('s-wa2').value.trim(),
+          document.getElementById('s-wa3').value.trim()
+        ].filter(Boolean),
+        adminPin: document.getElementById('s-pin').value.trim() || '2580',
+        updatedAt: serverTimestamp()
+      };
+      await setDoc(doc(db, 'settings', 'app'), data, { merge: true });
+      toast('Settings saved live!', 'success');
+    };
+
+    // EXPORTS
+    const dl = (name, content, type = 'text/csv') => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click();
+    };
+    window.exportOrdersCSV = () => {
+      const rows = [['OrderID', 'User', 'Phone', 'Service', 'Qty', 'Link', 'Tokens', 'Status']].concat(
+        S.orders.map(o => [o.id, o.userName, o.userPhone, o.serviceName, o.quantity, o.link, o.priceTokens, o.status])
+      );
+      dl('growwithrocket-orders.csv', rows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'));
+    };
+    window.exportRequestsCSV = () => {
+      const rows = [['ReqID', 'User', 'Phone', 'Amount', 'Tokens', 'UTR', 'Status']].concat(
+        S.requests.map(r => [r.id, r.userName, r.userPhone, r.amount, r.tokens, r.utr, r.status])
+      );
+      dl('growwithrocket-requests.csv', rows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'));
+    };
+    window.exportJSON = () => dl('growwithrocket-backup.json', JSON.stringify({ settings: S.settings, services: S.services, orders: S.orders, tokenRequests: S.requests, users: S.users }, null, 2), 'application/json');
+
+    // NAVIGATION HELPERS
+    window.switchPage = (p) => {
+      ['home', 'orders', 'tokens', 'prices', 'support'].forEach(k => document.getElementById(`page-${k}`).classList.toggle('hidden', k !== p));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const a = b.dataset.nav === p;
+        b.className = `nav-btn flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-3 ${a ? 'text-violet-400' : 'text-slate-400'}`;
+      });
+      if (p === 'tokens') renderUpiQR();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.jumpNewOrder = () => { switchPage('home'); setTimeout(() => document.getElementById('new-order-section').scrollIntoView({ behavior: 'smooth' }), 80); };
+    window.jumpCategory = (cat) => { document.getElementById('order-category').value = cat; renderOrderSelectors(); jumpNewOrder(); };
+    window.quickOrder = (id) => {
+      const svc = S.services.find(s => s.id === id);
+      if (svc) { document.getElementById('order-category').value = svc.category; renderOrderSelectors(); document.getElementById('order-service').value = svc.id; updateOrderPreview(); }
+      jumpNewOrder();
+    };
+    window.goBuyTokens = () => switchPage('tokens');
+    window.openDrawer = () => { document.getElementById('drawer-bg').classList.remove('hidden'); document.getElementById('drawer').classList.remove('-translate-x-full'); };
+    window.closeDrawer = () => { document.getElementById('drawer-bg').classList.add('hidden'); document.getElementById('drawer').classList.add('-translate-x-full'); };
+    window.openWaSheet = () => document.getElementById('wa-sheet').classList.remove('hidden');
+    window.openNotifSheet = () => {
+      document.getElementById('hdr-notif-badge').classList.add('hidden');
+      document.getElementById('notif-sheet').classList.remove('hidden');
+    };
+    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+    window.copyVal = (v) => copyTxt(v, 'Copied!');
+    window.waChat = (n, m) => openWa(n, m);
+  </script>
+</body>
+</html>
+```
