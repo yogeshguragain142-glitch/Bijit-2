@@ -1,0 +1,376 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🚀 GROWWITHROCKET — Instagram SMM Panel</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0A14',
+            surface: '#161329',
+            surface2: '#1E1A35',
+            surface3: '#262142',
+            violetBrand: '#6355F5',
+            indigoBrand: '#8B5CF6',
+            emeraldBrand: '#10B981',
+            waGreen: '#25D366',
+          },
+          boxShadow: {
+            glow: '0 0 24px rgba(124, 92, 246, 0.45)',
+            glowSoft: '0 8px 30px rgba(99, 85, 245, 0.22)',
+            emeraldGlow: '0 0 24px rgba(16, 185, 129, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Mobile-First Dark Purple SMM Styles -->
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0A14;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient purple glow backdrop */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 85, 245, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        #0B0A14;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0A14; }
+    ::-webkit-scrollbar-thumb { background: #2D2650; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6355F5; }
+
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      50% { box-shadow: 0 0 0 11px rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.4s infinite; }
+
+    @keyframes rocketFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(4deg); }
+    }
+    .rocket-float { display: inline-block; animation: rocketFloat 2.8s ease-in-out infinite; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #6355F5 0%, #8B5CF6 100%);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-gradient:hover {
+      box-shadow: 0 8px 24px rgba(124, 92, 246, 0.45);
+    }
+    .btn-gradient:active {
+      transform: scale(0.98);
+    }
+    .btn-gradient:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .card-glass {
+      background: rgba(22, 19, 41, 0.94);
+      border: 1px solid rgba(139, 92, 246, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .input-dark {
+      background: #100D20;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      color: #F8FAFC;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+    }
+    .input-dark::placeholder {
+      color: #64748B;
+    }
+
+    /* Safe-area spacing for phones */
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="ambient-bg text-slate-100 antialiased selection:bg-violetBrand selection:text-white">
+
+  <!-- ==================== GLOBAL LOADING OVERLAY ==================== -->
+  <div id="app-loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0A14]">
+    <div class="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violetBrand to-indigoBrand shadow-glow">
+      <span class="text-3xl rocket-float">🚀</span>
+    </div>
+    <h1 class="mt-4 font-display text-xl font-extrabold tracking-wide text-white">GROWWITHROCKET</h1>
+    <p class="mt-1 text-xs font-medium text-slate-400">Connecting to live panel...</p>
+    <div class="mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-surface2">
+      <div class="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-violetBrand to-indigoBrand"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="pointer-events-none fixed left-1/2 top-4 z-[120] flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-root" class="mx-auto hidden min-h-screen w-full max-w-[480px] flex-col relative transition-all duration-200">
+
+    <!-- ===== TOP STICKY HEADER (USER MODE) ===== -->
+    <header id="user-header" class="sticky top-0 z-40 flex items-center justify-between border-b border-violet-500/15 bg-[#0B0A14]/92 px-3.5 py-2.5 backdrop-blur-xl">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openDrawer()" aria-label="Menu" class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-slate-200 transition hover:bg-surface3 hover:text-white active:scale-95">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12"/></svg>
+        </button>
+        <button onclick="switchUserTab('home')" class="flex items-center gap-1.5 text-left">
+          <span class="text-lg rocket-float">🚀</span>
+          <span id="header-brand-name" class="font-display text-[15px] font-extrabold tracking-tight text-white">GROWWITHROCKET</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Notification Bell -->
+        <div class="relative">
+          <button onclick="toggleNotifications()" aria-label="Notifications" class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-slate-200 transition hover:bg-surface3 active:scale-95">
+            <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span id="notif-dot" class="hidden absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-surface2 bg-rose-500"></span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div id="notif-dropdown" class="hidden absolute right-0 top-11 z-50 w-72 overflow-hidden rounded-2xl border border-violet-500/25 bg-surface shadow-2xl">
+            <div class="flex items-center justify-between border-b border-violet-500/15 px-3.5 py-2.5">
+              <span class="text-xs font-bold text-white">Announcements</span>
+              <button onclick="markNotificationsRead()" class="text-[11px] font-semibold text-violet-400 hover:text-violet-300">Mark read</button>
+            </div>
+            <div id="notif-list" class="max-h-64 overflow-y-auto divide-y divide-violet-500/10 p-1"></div>
+          </div>
+        </div>
+
+        <!-- Token Balance Pill -->
+        <button onclick="switchUserTab('tokens')" class="flex items-center gap-1.5 rounded-full border border-violet-500/35 bg-surface2 px-3 py-1.5 text-xs font-bold text-white transition hover:border-violet-400 hover:bg-surface3 active:scale-95">
+          <span class="text-sm">🪙</span>
+          <span id="header-token-balance">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== LIVE ANNOUNCEMENT STRIP ===== -->
+    <div id="announcement-bar" class="hidden overflow-hidden border-b border-violet-500/15 bg-gradient-to-r from-[#1A1536] via-[#211A45] to-[#1A1536] py-1.5 text-[11px] font-semibold text-violet-200">
+      <div id="announcement-marquee" class="marquee-track whitespace-nowrap"></div>
+    </div>
+
+    <!-- ===== MAIN USER VIEWS CONTAINER ===== -->
+    <main id="user-views" class="flex-1 px-3.5 pb-28 pt-3.5">
+
+      <!-- ==================== VIEW: HOME (DASHBOARD + NEW ORDER) ==================== -->
+      <section id="view-home" class="animate-fade-up space-y-3.5">
+
+        <!-- Guest Preview Banner -->
+        <div id="guest-banner" class="hidden rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-100">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-amber-300">👀 Browsing in Preview Mode</p>
+              <p class="mt-0.5 text-[11px] text-amber-100/80">Sign in or create an account to buy tokens & place orders.</p>
+            </div>
+            <button onclick="openAuthModal('login')" class="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-[11px] font-bold text-obsidian active:scale-95">Sign In</button>
+          </div>
+        </div>
+
+        <!-- Hero Welcome + Token Wallet Card -->
+        <div class="relative overflow-hidden rounded-3xl border border-violet-500/25 bg-gradient-to-br from-[#231C4A] via-[#181430] to-[#110E22] p-4 shadow-glowSoft">
+          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-violetBrand/25 blur-2xl"></div>
+          <div class="relative flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/90">Welcome back,</p>
+              <h2 id="dash-user-name" class="mt-0.5 font-display text-lg font-extrabold text-white">Guest Explorer</h2>
+              <p class="mt-0.5 text-[11px] text-slate-400">1 Token = ₹<span id="dash-token-rate">1</span> • Instant UPI Top-Up</p>
+            </div>
+            <button onclick="switchUserTab('tokens')" class="btn-gradient flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-white shadow-glow">
+              <span class="text-sm">+</span> Buy Tokens
+            </button>
+          </div>
+
+          <div class="relative mt-4 grid grid-cols-3 gap-2">
+            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
+              <p class="text-[10px] font-medium text-slate-400">Available</p>
+              <p class="mt-1 font-display text-base font-extrabold text-emerald-400">🪙 <span id="dash-balance">0</span></p>
+            </div>
+            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
+              <p class="text-[10px] font-medium text-slate-400">Total Spent</p>
+              <p class="mt-1 font-display text-base font-extrabold text-white">₹<span id="dash-spent">0</span></p>
+            </div>
+            <div class="rounded-2xl border border-violet-500/20 bg-obsidian/55 p-2.5">
+              <p class="text-[10px] font-medium text-slate-400">Orders</p>
+              <p class="mt-1 font-display text-base font-extrabold text-violet-300" id="dash-orders-count">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Confirmation Card (Shown after placing order) -->
+        <div id="order-confirmation-card" class="hidden animate-fade-up rounded-3xl border-2 border-emeraldBrand/60 bg-gradient-to-br from-[#0B2A22] to-[#0E1E22] p-4 shadow-emeraldGlow">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emeraldBrand text-obsidian">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-extrabold text-emerald-300">Your order received!</h3>
+                <p class="text-[11px] text-emerald-100/80">Saved live & queued for fast processing</p>
+              </div>
+            </div>
+            <button onclick="document.getElementById('order-confirmation-card').classList.add('hidden')" class="rounded-lg bg-white/10 p-1 text-emerald-200 hover:bg-white/20">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div id="order-confirmation-details" class="mt-3 space-y-1.5 rounded-2xl bg-black/30 p-3 text-xs"></div>
+
+          <div class="mt-3 space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/90">Send Order to WhatsApp Number</label>
+            <select id="confirm-order-wa-select" class="input-dark w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
+            <button id="confirm-order-wa-btn" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-waGreen py-3 text-sm font-extrabold text-obsidian shadow-lg transition hover:brightness-105 active:scale-95">
+              <span>📲</span> Send Order on WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- New Order Card -->
+        <div id="new-order-card" class="card-glass rounded-3xl p-4 shadow-xl">
+          <div class="mb-3.5 flex items-center justify-between">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-white">New Order</h3>
+              <p class="text-[11px] text-slate-400">Place an Instagram order in seconds</p>
+            </div>
+            <button onclick="switchUserTab('support')" class="rounded-xl border border-violet-500/25 bg-surface2 px-2.5 py-1.5 text-[11px] font-semibold text-violet-300 hover:bg-surface3">
+              Price Chart
+            </button>
+          </div>
+
+          <!-- Search Service -->
+          <div class="mb-3">
+            <label class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Search Service</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+              <input id="service-search-input" type="text" placeholder="Search Views, Likes, Reposts, Followers..." class="input-dark w-full rounded-2xl py-2.5 pl-9 pr-3 text-xs" />
+            </div>
+          </div>
+
+          <!-- Category Selector Pills -->
+          <div class="mb-3">
+            <label class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Category</label>
+            <div id="category-pills" class="no-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
+            <p class="mt-1.5 flex items-center gap-1.5 text-[10px] text-violet-300/80">
+              <span>💬</span>
+              <span>Need Instagram Comments or custom packs? Request on WhatsApp!</span>
+            </p>
+          </div>
+
+          <!-- Service / Package Selector -->
+          <div class="mb-3">
+            <label class="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span>Select Package</span>
+              <span id="pkg-count-label" class="text-violet-400"></span>
+            </label>
+            <div id="package-list" class="max-h-72 space-y-2 overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <!-- Selected Service Info Badges (3-Column Grid) -->
+          <div id="selected-service-info" class="mb-3 rounded-2xl border border-violet-500/20 bg-[#120F24] p-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-surface2/90 px-2 py-2">
+                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Speed</p>
+                <p id="info-speed" class="mt-0.5 text-xs font-bold text-white">-</p>
+              </div>
+              <div class="rounded-xl bg-surface2/90 px-2 py-2">
+                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Refill</p>
+                <p id="info-refill" class="mt-0.5 text-xs font-bold text-emerald-400">-</p>
+              </div>
+              <div class="rounded-xl bg-surface2/90 px-2 py-2">
+                <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Quality</p>
+                <p id="info-quality" class="mt-0.5 text-xs font-bold text-violet-300">-</p>
+              </div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between rounded-xl bg-surface2/60 px-3 py-1.5 text-[11px]">
+              <span class="text-slate-400">Average time</span>
+              <span id="info-avgtime" class="font-bold text-white">-</span>
+            </div>
+            <div class="mt-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[11px] leading-relaxed text-amber-100/85">
+              <strong class="text-amber-300">Description:</strong> Keep your Instagram account <strong>PUBLIC</strong> before ordering. Do not change username while the order is in progress. Never share your password!
+            </div>
+          </div>
+
+          <!-- Instagram Link Input -->
+          <div class="mb-3">
+            <label for="order-link-input" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Instagram Link or @Username</label>
+            <input id="order-link-input" type="text" placeholder="https://instagram.com/reel/... or @username" class="input-dark w-full rounded-2xl px-3.5 py-3 text-xs" />
+          </div>
+
+          <!-- Subtle Warning Note -->
+          <div class="mb-3 flex items-center gap-2 rounded-xl border border-violet-500/20 bg-violetBrand/10 px-3 py-2 text-[11px] text-violet-200">
+            <span>⚠️</span>
+            <span>Read the service description before placing your order.</span>
+          </div>
+
+          <!-- Deep Purple Charge Box -->
+          <div class="mb-3 rounded-2xl border border-violet-400/30 bg-gradient-to-r from-[#241B52] to-[#1D1640] p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-violet-200">Charge</span>
+              <span id="charge-display" class="font-display text-xl font-extrabold text-white">🪙 0 <span class="text-xs font-semibold text-violet-300">(₹0)</span></span>
+            </div
